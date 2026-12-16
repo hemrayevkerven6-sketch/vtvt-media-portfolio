@@ -26,6 +26,7 @@ const roVersion = getNote(note.slug, 'ro');
   path={path}
   section="journal"
   ogType="article"
+  publishedTime={`${note.date}T00:00:00.000Z`}
   altEn={note.lang === 'en' ? path : null}
   altRo={roVersion ? `/ro/blog/${roVersion.slug}/` : null}
 >

@@ -1,5 +1,5 @@
 export const SITE = {
-  url: 'https://vtvt-media-portfolio.pages.dev',
+  url: 'https://kerven-portfolio.pages.dev',
   name: 'Kerven Hemrayev',
   description:
     'Engineering student documenting what he learns, builds and figures out.',

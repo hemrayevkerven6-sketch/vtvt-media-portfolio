@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  lang="en"
+  title="Page not found · Kerven Hemrayev"
+  description="The page you were looking for could not be found."
+  path="/404/"
+  section="not-found"
+  noindex
+  altEn={null}
+  altRo={null}
+>
+  <section class="mx-auto max-w-2xl px-4 py-24 text-center">
+    <p class="eyebrow">404</p>
+    <h1 class="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-slate-50">
+      Page not found
+    </h1>
+    <p class="mt-4 text-slate-600 dark:text-slate-400">
+      The page you are looking for does not exist or has moved.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/" class="btn btn-primary">Back to home</a>
+      <a href="/projects/" class="btn btn-secondary">See my work</a>
+    </div>
+  </section>
+</BaseLayout>

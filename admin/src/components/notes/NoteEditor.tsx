@@ -155,7 +155,7 @@ export function NoteEditor({
   const insertFilesRef = useRef<(files: FileList | null) => boolean>(() => false);
   const backupKey = `kerven:draft:${note.id}`;
 
-  const publicBase = (import.meta.env.VITE_PUBLIC_SITE_URL as string | undefined) ?? 'https://vtvt-media-portfolio.pages.dev';
+  const publicBase = (import.meta.env.VITE_PUBLIC_SITE_URL as string | undefined) ?? 'https://kerven-portfolio.pages.dev';
   const publicPath = `${publicBase}${draft.language === 'ro' ? '/ro/blog' : '/blog'}/${draft.slug}/`;
 
   const editor = useEditor({

@@ -7,7 +7,7 @@ Learning Journal at `https://kerven.pages.dev/`.
 > `vtvt-media-portfolio` copy of the KERVEN portfolio, imported from
 > `hemrayevkerven6-sketch/KERVEN` at commit
 > `2d449a9b26d113aee65a87bbe0953f481ad8c8d2`. The public site is deployed to
-> Cloudflare Pages at `https://vtvt-media-portfolio.pages.dev/`. See
+> Cloudflare Pages at `https://kerven-portfolio.pages.dev/`. See
 > [`ATTRIBUTION.md`](./ATTRIBUTION.md).
 
 | Part | Stack | Where |

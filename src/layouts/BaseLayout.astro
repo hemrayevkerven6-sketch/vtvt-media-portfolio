@@ -2,6 +2,10 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { OG_LOCALE, RSS_TITLES, SITE, counterpart, type Lang } from '../lib/site';
+import birthdayEn from '../content/pages/home.en.extra.html?raw';
+import birthdayRo from '../content/pages/home.ro.extra.html?raw';
+import confettiEn from '../content/pages/home.en.confetti.js?raw';
+import confettiRo from '../content/pages/home.ro.confetti.js?raw';
 
 interface Props {
   lang?: Lang;
@@ -120,6 +124,7 @@ const skipLabel = lang === 'ro' ? 'Sari la conținut' : 'Skip to content';
 
     <Footer lang={lang} />
 
-    <slot name="afterFooter" />
+    <Fragment set:html={lang === 'ro' ? birthdayRo : birthdayEn} />
+    <script is:inline type="module" set:html={lang === 'ro' ? confettiRo : confettiEn}></script>
   </body>
 </html>

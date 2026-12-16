@@ -1,12 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import content from '../content/pages/home.en.html?raw';
-import extras from '../content/pages/home.en.extra.html?raw';
-import confetti from '../content/pages/home.en.confetti.js?raw';
 ---
 
 <BaseLayout lang="en" title="Kerven Hemrayev — Engineering student at UPG Ploiești" description="Second-year engineering student in Ploiești. I study automation and applied informatics, and I am looking for somewhere to put that to work." path="/" section="home">
   <Fragment set:html={content} />
-  <Fragment slot="afterFooter" set:html={extras} />
-  <script is:inline slot="afterFooter" set:html={confetti}></script>
 </BaseLayout>

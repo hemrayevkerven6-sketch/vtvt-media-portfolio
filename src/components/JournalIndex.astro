@@ -1,7 +1,6 @@
 ---
 import JournalCard from './JournalCard.astro';
 import TagBadge from './TagBadge.astro';
-import LanguageFilter from './LanguageFilter.astro';
 import { JOURNAL, journalBase, notesFor, tagsFor, type SiteLang } from '../lib/journal';
 
 interface Props {
@@ -59,8 +58,6 @@ const tags = tagsFor(locale);
 
 <section class="py-14 sm:py-20">
   <div class="mx-auto max-w-6xl px-4">
-    {locale === 'en' && <LanguageFilter />}
-
     {
       tags.length > 0 && (
         <div class="mb-10">
@@ -79,14 +76,6 @@ const tags = tagsFor(locale);
     <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {notes.map((note) => <JournalCard note={note} locale={locale} />)}
     </ul>
-
-    <p
-      id="language-empty"
-      class="mt-6 rounded-2xl border border-dashed border-slate-300 p-10 text-center text-slate-600 dark:border-slate-700 dark:text-slate-400"
-      hidden
-    >
-      {t.emptyLanguage}
-    </p>
 
     {
       notes.length === 0 && (

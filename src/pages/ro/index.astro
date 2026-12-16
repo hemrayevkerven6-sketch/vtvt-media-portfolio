@@ -1,12 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import content from '../../content/pages/home.ro.html?raw';
-import extras from '../../content/pages/home.ro.extra.html?raw';
-import confetti from '../../content/pages/home.ro.confetti.js?raw';
 ---
 
 <BaseLayout lang="ro" title="Kerven Hemrayev — Student inginer la UPG Ploiești" description="Student în anul II la Ploiești. Studiez automatica și informatica aplicată și caut un loc unde să pun asta în practică." path="/ro/" section="home">
   <Fragment set:html={content} />
-  <Fragment slot="afterFooter" set:html={extras} />
-  <script is:inline slot="afterFooter" set:html={confetti}></script>
 </BaseLayout>

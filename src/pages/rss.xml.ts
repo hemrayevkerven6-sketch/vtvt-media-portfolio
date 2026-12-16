@@ -10,7 +10,7 @@ const escapeXml = (value: string) =>
     .replace(/'/g, '&apos;');
 
 export const GET: APIRoute = ({ site }) => {
-  const base = (site ?? new URL('https://kerven-portfolio.pages.dev')).href.replace(/\/$/, '');
+  const base = (site ?? new URL('https://kervenbasmacy.pages.dev')).href.replace(/\/$/, '');
   const notes = notesFor('en');
 
   const items = notes

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kerven-portfolio.pages.dev/sitemap-index.xml
+Sitemap: https://kervenbasmacy.pages.dev/sitemap-index.xml

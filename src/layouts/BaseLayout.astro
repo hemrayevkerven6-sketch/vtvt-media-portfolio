@@ -40,6 +40,7 @@ const other = counterpart(path, lang);
 const enUrl = altEn === null ? null : altEn ? new URL(altEn, SITE.url).href : lang === 'en' ? canonical : new URL(other, SITE.url).href;
 const roUrl = altRo === null ? null : altRo ? new URL(altRo, SITE.url).href : lang === 'ro' ? canonical : new URL(other, SITE.url).href;
 const rssHref = lang === 'ro' ? '/ro/rss.xml' : '/rss.xml';
+const ogImageAlt = title.replace(/ · Kerven Hemrayev$/, '');
 const skipLabel = lang === 'ro' ? 'Sari la conținut' : 'Skip to content';
 ---
 
@@ -56,12 +57,12 @@ const skipLabel = lang === 'ro' ? 'Sari la conținut' : 'Skip to content';
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex,nofollow" />}
 
     <link rel="canonical" href={canonical} />
     {enUrl && <link rel="alternate" hreflang="en" href={enUrl} />}
     {roUrl && <link rel="alternate" hreflang="ro" href={roUrl} />}
     <link rel="alternate" hreflang="x-default" href={enUrl ?? canonical} />
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
 
     <!-- Open Graph -->
     <meta property="og:type" content={ogType} />
@@ -70,7 +71,7 @@ const skipLabel = lang === 'ro' ? 'Sari la conținut' : 'Skip to content';
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content={title} />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content={OG_LOCALE[lang]} />
     <meta property="og:locale:alternate" content={OG_LOCALE[lang === 'en' ? 'ro' : 'en']} />
 

@@ -1,0 +1,75 @@
+---
+import { INTERNATIONAL_LANGS, JOURNAL, LANGUAGE_NAMES } from '../lib/journal';
+
+const t = JOURNAL.en;
+const items = [
+  { code: 'all', label: t.allLanguages },
+  ...INTERNATIONAL_LANGS.map((code) => ({ code, label: LANGUAGE_NAMES[code] })),
+];
+const idle =
+  'rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-brand-800 dark:hover:bg-brand-950/50 dark:hover:text-brand-300';
+const active =
+  'rounded-full border border-brand-200 bg-brand-600 px-3 py-1.5 text-sm font-medium text-white transition-colors';
+---
+
+<div id="language-filter" class="mb-10">
+  <h2 class="eyebrow">{t.language}</h2>
+  <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label={t.language}>
+    {
+      items.map((item) => (
+        <button
+          type="button"
+          data-lang={item.code}
+          data-active={item.code === 'all' ? 'true' : 'false'}
+          data-idle={idle}
+          data-active-class={active}
+          aria-pressed={item.code === 'all' ? 'true' : 'false'}
+          class={item.code === 'all' ? active : idle}
+        >
+          {item.label}
+        </button>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const bar = document.getElementById('language-filter');
+  if (bar) {
+    const buttons = Array.from(bar.querySelectorAll('button[data-lang]'));
+    const cards = Array.from(document.querySelectorAll('[data-note-lang]'));
+    const empty = document.getElementById('language-empty');
+
+    const apply = (lang, updateUrl) => {
+      let visible = 0;
+      for (const card of cards) {
+        const show = lang === 'all' || card.dataset.noteLang === lang;
+        card.hidden = !show;
+        if (show) visible += 1;
+      }
+      for (const button of buttons) {
+        const isActive = button.dataset.lang === lang;
+        button.setAttribute('aria-pressed', String(isActive));
+        button.className = isActive ? button.dataset.activeClass : button.dataset.idle;
+      }
+      if (empty) empty.hidden = visible > 0;
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        if (lang === 'all') url.searchParams.delete('lang');
+        else url.searchParams.set('lang', lang);
+        window.history.replaceState(null, '', url);
+      }
+    };
+
+    bar.addEventListener('click', (event) => {
+      const target = event.target;
+      const button = target instanceof Element ? target.closest('button[data-lang]') : null;
+      if (button instanceof HTMLButtonElement) apply(button.dataset.lang ?? 'all', true);
+    });
+
+    const requested = new URL(window.location.href).searchParams.get('lang');
+    if (requested && buttons.some((b) => b.dataset.lang === requested)) {
+      apply(requested, false);
+    }
+  }
+</script>

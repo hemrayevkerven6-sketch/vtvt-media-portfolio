@@ -1,0 +1,231 @@
+{
+  "tags": [
+    {
+      "id": "meta",
+      "en": {
+        "name": "Meta",
+        "slug": "meta"
+      },
+      "ro": {
+        "name": "Meta",
+        "slug": "meta"
+      }
+    },
+    {
+      "id": "how-to",
+      "en": {
+        "name": "How-to",
+        "slug": "how-to"
+      },
+      "ro": {
+        "name": "Ghid",
+        "slug": "ghid"
+      }
+    },
+    {
+      "id": "learning",
+      "en": {
+        "name": "Learning",
+        "slug": "learning"
+      },
+      "ro": {
+        "name": "Învățare",
+        "slug": "invatare"
+      }
+    },
+    {
+      "id": "reflection",
+      "en": {
+        "name": "Reflection",
+        "slug": "reflection"
+      },
+      "ro": {
+        "name": "Reflecții",
+        "slug": "reflectii"
+      }
+    },
+    {
+      "id": "work",
+      "en": {
+        "name": "Work",
+        "slug": "work"
+      },
+      "ro": {
+        "name": "Muncă",
+        "slug": "munca"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "slug": "2026-10-16-why-i-built-this-site",
+      "lang": "en",
+      "title": "Why I built this site",
+      "description": "My notes were scattered across notebooks, my phone and my memory. This is the attempt to fix that.",
+      "date": "2026-10-16",
+      "readingMinutes": 1,
+      "tags": [
+        "meta",
+        "learning"
+      ],
+      "toc": [
+        {
+          "id": "the-problem-with-my-notes-so-far",
+          "text": "The problem with my notes so far"
+        },
+        {
+          "id": "why-a-website-and-not-just-a-folder",
+          "text": "Why a website and not just a folder"
+        },
+        {
+          "id": "what-is-going-to-be-here",
+          "text": "What is going to be here"
+        }
+      ],
+      "contentHtml": "<p>For a while now I have wanted a place to write down what I learn, and I kept not making one.</p>\n<h2 id=\"the-problem-with-my-notes-so-far\">The problem with my notes so far</h2>\n<p>They are scattered. Some are in a notebook, some are on my phone, and some are only in my head,\nwhere they quietly disappear. When a topic comes back in a later semester I end up relearning it\nfrom scratch — which is a waste of the one thing I do not have extra of.</p>\n<h2 id=\"why-a-website-and-not-just-a-folder\">Why a website and not just a folder</h2>\n<p>Two reasons.</p>\n<ol>\n<li><strong>Writing for an audience forces you to actually understand it.</strong> If a note is only for me,\n“the controller does the thing” is enough. If someone else might read it, I have to say which\ncontroller and which thing.</li>\n<li><strong>It is somewhere the work can be seen.</strong> Marks are a private signal. A page of notes, a small\nproject, a tool somebody actually uses — those say more about how I work than a grade does.</li>\n</ol>\n<h2 id=\"what-is-going-to-be-here\">What is going to be here</h2>\n<ul>\n<li>Notes from courses and labs, written the same day while the lecture is still annoying me</li>\n<li>Projects I am part of, including the ones where I am not the person writing the code</li>\n<li>The things I get wrong and have to fix, because that is usually the interesting part</li>\n</ul>\n<p>I will not promise a post every day. I will promise that whatever ends up here was real.</p>"
+    },
+    {
+      "slug": "2026-10-10-what-retail-taught-me",
+      "lang": "en",
+      "title": "Three things retail taught me about studying engineering",
+      "description": "A year at a till and in a kitchen turned out to be better preparation than I expected.",
+      "date": "2026-10-10",
+      "readingMinutes": 1,
+      "tags": [
+        "reflection",
+        "work"
+      ],
+      "toc": [
+        {
+          "id": "1-a-queue-is-a-system",
+          "text": "1. A queue is a system"
+        },
+        {
+          "id": "2-details-are-the-whole-job",
+          "text": "2. Details are the whole job"
+        },
+        {
+          "id": "3-you-have-to-explain-not-just-know",
+          "text": "3. You have to explain, not just know"
+        }
+      ],
+      "contentHtml": "<p>Before I wrote a single lab report, I spent about a year working in shops and kitchens in\nPloiești. At the time it had nothing to do with engineering. Looking back, three habits from that\nwork made my first year of university much easier.</p>\n<h2 id=\"1-a-queue-is-a-system\">1. A queue is a system</h2>\n<p>When six people are waiting and one of them has a problem with their receipt, you cannot stop and\npanic. You work out what the bottleneck is, fix that, and move on. My first programming\nassignment felt the same: the program was not broken, it was just slow in one specific place,\nand I had to find that place before I could fix anything.</p>\n<h2 id=\"2-details-are-the-whole-job\">2. Details are the whole job</h2>\n<p>At the till, a one-digit mistake is not a small mistake — at the end of the day the money either\nmatches or it does not, and it is your name on the report. Engineering problems have the same\nshape. A missing minus sign is not approximately right.</p>\n<h2 id=\"3-you-have-to-explain-not-just-know\">3. You have to explain, not just know</h2>\n<p>A customer does not care that something is technically correct. They care whether they\nunderstand what to do next. I still get this wrong in my own writing: I explain the method and\nforget to explain why anyone would want it. Explaining is a separate skill from knowing, and it\nonly improves if you practise it on people who have no reason to be patient with you.</p>\n<p>None of this is on a syllabus. All of it shows up in a lab group.</p>"
+    },
+    {
+      "slug": "2026-10-04-how-i-write-these-notes",
+      "lang": "en",
+      "title": "How I write these notes",
+      "description": "A reference for myself: the shape of a post, where the files live, and how formulas and code are rendered.",
+      "date": "2026-10-04",
+      "readingMinutes": 2,
+      "tags": [
+        "meta",
+        "how-to"
+      ],
+      "toc": [
+        {
+          "id": "what-a-post-needs",
+          "text": "What a post needs"
+        },
+        {
+          "id": "where-it-lives",
+          "text": "Where it lives"
+        },
+        {
+          "id": "formulas-and-code",
+          "text": "Formulas and code"
+        },
+        {
+          "id": "writing-it",
+          "text": "Writing it"
+        }
+      ],
+      "contentHtml": "<p>This note is a reference for myself: what goes in a post, and how the site is put together.\nIf you are reading the journal and wondering why every entry has the same shape, the answer\nis that a fixed shape is much easier to keep up with than a blank page.</p>\n<h2 id=\"what-a-post-needs\">What a post needs</h2>\n<table>\n<thead>\n<tr>\n<th>Field</th>\n<th>What it is for</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>title</code></td>\n<td>Shown on the card and as the page heading</td>\n</tr>\n<tr>\n<td><code>summary</code></td>\n<td>One sentence; used on cards, in RSS and in search results</td>\n</tr>\n<tr>\n<td><code>date</code></td>\n<td>Drives sorting. <code>2026-10-16</code> is fine, no time needed</td>\n</tr>\n<tr>\n<td><code>tags</code></td>\n<td>Group related notes. They are also the URLs of the tag pages</td>\n</tr>\n<tr>\n<td><code>draft</code></td>\n<td><code>true</code> keeps it out of the published site</td>\n</tr>\n</tbody>\n</table>\n<h2 id=\"where-it-lives\">Where it lives</h2>\n<p>Each language gets its own file, and <strong>the filename is the URL</strong>.</p>\n<pre class=\"astro-code astro-code-themes github-light github-dark\" style=\"background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;\" tabindex=\"0\" data-language=\"text\"><code><span class=\"line\"><span>src/content/blog/</span></span>\n<span class=\"line\"><span>├── en/2026-10-16-why-i-built-this-site.md   →  /blog/2026-10-16-why-i-built-this-site/</span></span>\n<span class=\"line\"><span>└── ro/2026-10-16-why-i-built-this-site.md   →  /ro/blog/2026-10-16-why-i-built-this-site/</span></span></code></pre>\n<p>Keeping the two filenames identical is what makes the language switch jump straight to the\ntranslation instead of back to the front page.</p>\n<h2 id=\"formulas-and-code\">Formulas and code</h2>\n<p>Because most of my courses are maths-heavy, the notes render real formulas. Something like\na sine wave can be written inline, <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>A</mi><mi>sin</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mi>π</mi><mi>f</mi><mi>t</mi><mo>+</mo><mi>φ</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">x(t) = A \\sin(2\\pi f t + \\varphi)</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">x</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">t</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">A</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mop\">sin</span><span class=\"mopen\">(</span><span class=\"mord\">2</span><span class=\"mord mathnormal\" style=\"margin-right:0.0359em;\">π</span><span class=\"mord mathnormal\" style=\"margin-right:0.1076em;\">f</span><span class=\"mord mathnormal\">t</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">φ</span><span class=\"mclose\">)</span></span></span></span>, or on its own line:</p>\n<span class=\"katex-display\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>X</mi><mo stretchy=\"false\">(</mo><mi>f</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant=\"normal\">∞</mi></mrow><mrow><mo>+</mo><mi mathvariant=\"normal\">∞</mi></mrow></msubsup><mi>x</mi><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mn>2</mn><mi>π</mi><mi>f</mi><mi>t</mi></mrow></msup><mtext> </mtext><mi>d</mi><mi>t</mi></mrow><annotation encoding=\"application/x-tex\">X(f) = \\int_{-\\infty}^{+\\infty} x(t)\\, e^{-j 2\\pi f t}\\, dt</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.0785em;\">X</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\" style=\"margin-right:0.1076em;\">f</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:2.4915em;vertical-align:-0.9703em;\"></span><span class=\"mop\"><span class=\"mop op-symbol large-op\" style=\"margin-right:0.4445em;position:relative;top:-0.0011em;\">∫</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:1.5212em;\"><span style=\"top:-1.7881em;margin-left:-0.4445em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">−</span><span class=\"mord mtight\">∞</span></span></span></span><span style=\"top:-3.8129em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">+</span><span class=\"mord mtight\">∞</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.9703em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\">x</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">t</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\">e</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8991em;\"><span style=\"top:-3.113em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">−</span><span class=\"mord mathnormal mtight\" style=\"margin-right:0.0572em;\">j</span><span class=\"mord mtight\">2</span><span class=\"mord mathnormal mtight\" style=\"margin-right:0.0359em;\">π</span><span class=\"mord mathnormal mtight\" style=\"margin-right:0.1076em;\">f</span><span class=\"mord mathnormal mtight\">t</span></span></span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\">d</span><span class=\"mord mathnormal\">t</span></span></span></span></span>\n<p>Code is highlighted the same way:</p>\n<pre class=\"astro-code astro-code-themes github-light github-dark\" style=\"background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;\" tabindex=\"0\" data-language=\"python\"><code><span class=\"line\"><span style=\"color:#D73A49;--shiki-dark:#F97583\">def</span><span style=\"color:#6F42C1;--shiki-dark:#B392F0\"> rms</span><span style=\"color:#24292E;--shiki-dark:#E1E4E8\">(samples: list[</span><span style=\"color:#005CC5;--shiki-dark:#79B8FF\">float</span><span style=\"color:#24292E;--shiki-dark:#E1E4E8\">]) -&gt; </span><span style=\"color:#005CC5;--shiki-dark:#79B8FF\">float</span><span style=\"color:#24292E;--shiki-dark:#E1E4E8\">:</span></span>\n<span class=\"line\"><span style=\"color:#D73A49;--shiki-dark:#F97583\">    return</span><span style=\"color:#24292E;--shiki-dark:#E1E4E8\"> (</span><span style=\"color:#005CC5;--shiki-dark:#79B8FF\">sum</span><span style=\"color:#24292E;--shiki-dark:#E1E4E8\">(s </span><span style=\"color:#D73A49;--shiki-dark:#F97583\">*</span><span style=\"color:#24292E;--shiki-dark:#E1E4E8\"> s </span><span style=\"color:#D73A49;--shiki-dark:#F97583\">for</span><span style=\"color:#24292E;--shiki-dark:#E1E4E8\"> s </span><span style=\"color:#D73A49;--shiki-dark:#F97583\">in</span><span style=\"color:#24292E;--shiki-dark:#E1E4E8\"> samples) </span><span style=\"color:#D73A49;--shiki-dark:#F97583\">/</span><span style=\"color:#005CC5;--shiki-dark:#79B8FF\"> len</span><span style=\"color:#24292E;--shiki-dark:#E1E4E8\">(samples)) </span><span style=\"color:#D73A49;--shiki-dark:#F97583\">**</span><span style=\"color:#005CC5;--shiki-dark:#79B8FF\"> 0.5</span></span></code></pre>\n<h2 id=\"writing-it\">Writing it</h2>\n<p>I write in <a href=\"https://obsidian.md\">Obsidian</a> directly against these folders, so the note looks\nthe same while I am writing it and after it is published. A task list works too:</p>\n<ul class=\"contains-task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" checked disabled> Write the note</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> Add a diagram</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> Read it again tomorrow with a clear head</li>\n</ul>"
+    },
+    {
+      "slug": "2026-10-16-why-i-built-this-site",
+      "lang": "ro",
+      "title": "De ce am construit acest site",
+      "description": "Notițele mele erau împrăștiate între caiete, telefon și memorie. Acesta este încercarea de a repara asta.",
+      "date": "2026-10-16",
+      "readingMinutes": 1,
+      "tags": [
+        "meta",
+        "learning"
+      ],
+      "toc": [
+        {
+          "id": "problema-cu-notițele-mele-de-până-acum",
+          "text": "Problema cu notițele mele de până acum"
+        },
+        {
+          "id": "de-ce-un-site-și-nu-doar-un-dosar",
+          "text": "De ce un site și nu doar un dosar"
+        },
+        {
+          "id": "ce-o-să-găsești-aici",
+          "text": "Ce o să găsești aici"
+        }
+      ],
+      "contentHtml": "<p>De ceva vreme îmi doresc un loc în care să scriu ce învăț, dar tot amân să-l fac.</p>\n<h2 id=\"problema-cu-notițele-mele-de-până-acum\">Problema cu notițele mele de până acum</h2>\n<p>Sunt împrăștiate. Unele sunt într-un caiet, unele în telefon, iar altele doar în cap, de unde\ndispar în liniște. Când un subiect reapare într-un semestru următor ajung să-l învăț din nou de\nla zero — ceea ce este o risipă din singurul lucru de care nu am în plus.</p>\n<h2 id=\"de-ce-un-site-și-nu-doar-un-dosar\">De ce un site și nu doar un dosar</h2>\n<p>Două motive.</p>\n<ol>\n<li><strong>Când scrii pentru cineva, ești obligat să înțelegi cu adevărat.</strong> Dacă notița e doar pentru\nmine, „regulatorul face treaba” e suficient. Dacă ar putea citi și altcineva, trebuie să spun\ncare regulator și care treabă.</li>\n<li><strong>Este un loc unde munca se vede.</strong> Notele sunt un semnal privat. O pagină de notițe, un\nproiect mic, un instrument pe care cineva îl folosește chiar — spun mai multe despre cum\nlucrez decât o notă la examen.</li>\n</ol>\n<h2 id=\"ce-o-să-găsești-aici\">Ce o să găsești aici</h2>\n<ul>\n<li>Notițe de la cursuri și laboratoare, scrise în aceeași zi, cât încă mă enervează cursul</li>\n<li>Proiecte din care fac parte, inclusiv cele în care nu eu scriu codul</li>\n<li>Lucrurile pe care le greșesc și trebuie să le repar, pentru că de obicei acolo e partea\ninteresantă</li>\n</ul>\n<p>Nu promit o postare în fiecare zi. Promit că tot ce ajunge aici a fost real.</p>"
+    },
+    {
+      "slug": "2026-10-10-what-retail-taught-me",
+      "lang": "ro",
+      "title": "Trei lucruri pe care retailul m-a învățat despre inginerie",
+      "description": "Un an la casă și în bucătărie s-a dovedit o pregătire mai bună decât mă așteptam.",
+      "date": "2026-10-10",
+      "readingMinutes": 1,
+      "tags": [
+        "reflection",
+        "work"
+      ],
+      "toc": [
+        {
+          "id": "1-o-coadă-este-un-sistem",
+          "text": "1. O coadă este un sistem"
+        },
+        {
+          "id": "2-detaliile-sunt-toată-treaba",
+          "text": "2. Detaliile sunt toată treaba"
+        },
+        {
+          "id": "3-trebuie-să-explici-nu-doar-să-știi",
+          "text": "3. Trebuie să explici, nu doar să știi"
+        }
+      ],
+      "contentHtml": "<p>Înainte să scriu primul raport de laborator, am lucrat aproape un an în magazine și bucătării în\nPloiești. Atunci părea că nu are nicio legătură cu ingineria. Privind în urmă, trei obiceiuri\ndin perioada aceea mi-au făcut primul an de facultate mult mai ușor.</p>\n<h2 id=\"1-o-coadă-este-un-sistem\">1. O coadă este un sistem</h2>\n<p>Când șase oameni așteaptă și unul are o problemă cu bonul, nu te poți opri să intri în panică.\nIdentifici unde se blochează lucrurile, repari acolo și mergi mai departe. Primul meu proiect la\nprogramare a fost la fel: programul nu era stricat, era doar lent într-un singur loc anume, iar\neu trebuia să găsesc acel loc înainte să pot repara ceva.</p>\n<h2 id=\"2-detaliile-sunt-toată-treaba\">2. Detaliile sunt toată treaba</h2>\n<p>La casă, o greșeală de o cifră nu este o greșeală mică — la finalul zilei banii se potrivesc sau\nnu, iar pe raport e numele tău. Problemele de inginerie au aceeași formă. Un minus lipsă nu este\n„aproximativ corect”.</p>\n<h2 id=\"3-trebuie-să-explici-nu-doar-să-știi\">3. Trebuie să explici, nu doar să știi</h2>\n<p>Clientului nu îi pasă că ceva este corect din punct de vedere tehnic. Îi pasă dacă înțelege ce\nare de făcut mai departe. Încă greșesc asta în scris: explic metoda și uit să explic de ce ar\nvreau cineva să o folosească. Explicatul este o abilitate separată de a ști, și se îmbunătățește\ndoar exersând cu oameni care nu au niciun motiv să aibă răbdare cu tine.</p>\n<p>Nimic din toate acestea nu e în programa școlară. Toate apar într-o echipă de laborator.</p>"
+    },
+    {
+      "slug": "2026-10-04-how-i-write-these-notes",
+      "lang": "ro",
+      "title": "Cum îmi scriu aceste notițe",
+      "description": "O referință pentru mine: forma unei postări, unde stau fișierele și cum sunt redate formulele și codul.",
+      "date": "2026-10-04",
+      "readingMinutes": 1,
+      "tags": [
+        "meta",
+        "how-to"
+      ],
+      "toc": [
+        {
+          "id": "ce-îi-trebuie-unei-postări",
+          "text": "Ce îi trebuie unei postări"
+        },
+        {
+          "id": "unde-stă",
+          "text": "Unde stă"
+        },
+        {
+          "id": "formule-și-cod",
+          "text": "Formule și cod"
+        },
+        {
+          "id": "cum-îl-scriu",
+          "text": "Cum îl scriu"
+        }
+      ],
+      "contentHtml": "<p>Această notiță este o referință pentru mine: ce intră într-o postare și cum este construit site-ul.\nDacă citești jurnalul și te întrebi de ce fiecare notă are aceeași formă, răspunsul este că o\nformă fixă e mult mai ușor de ținut decât o pagină albă.</p>\n<h2 id=\"ce-îi-trebuie-unei-postări\">Ce îi trebuie unei postări</h2>\n<table>\n<thead>\n<tr>\n<th>Câmp</th>\n<th>La ce folosește</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>title</code></td>\n<td>Apare pe card și ca titlu al paginii</td>\n</tr>\n<tr>\n<td><code>summary</code></td>\n<td>O propoziție; folosită pe carduri, în RSS și în rezultatele căutării</td>\n</tr>\n<tr>\n<td><code>date</code></td>\n<td>Stabilește ordinea. <code>2026-10-16</code> e suficient, nu e nevoie de oră</td>\n</tr>\n<tr>\n<td><code>tags</code></td>\n<td>Grupează notițe înrudite. Sunt și adresele paginilor de etichete</td>\n</tr>\n<tr>\n<td><code>draft</code></td>\n<td><code>true</code> ține notița în afara site-ului publicat</td>\n</tr>\n</tbody>\n</table>\n<h2 id=\"unde-stă\">Unde stă</h2>\n<p>Fiecare limbă are propriul fișier, iar <strong>numele fișierului este adresa URL</strong>.</p>\n<pre class=\"astro-code astro-code-themes github-light github-dark\" style=\"background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;\" tabindex=\"0\" data-language=\"text\"><code><span class=\"line\"><span>src/content/blog/</span></span>\n<span class=\"line\"><span>├── en/2026-10-16-why-i-built-this-site.md   →  /blog/2026-10-16-why-i-built-this-site/</span></span>\n<span class=\"line\"><span>└── ro/2026-10-16-why-i-built-this-site.md   →  /ro/blog/2026-10-16-why-i-built-this-site/</span></span></code></pre>\n<p>Faptul că cele două nume de fișier sunt identice face ca schimbarea limbii să te ducă direct la\ntraducere, nu înapoi pe prima pagină.</p>\n<h2 id=\"formule-și-cod\">Formule și cod</h2>\n<p>Pentru că majoritatea cursurilor mele sunt pline de matematică, notițele afișează formule reale.\nDe exemplu o sinusoidă se poate scrie în linie, <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>A</mi><mi>sin</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mi>π</mi><mi>f</mi><mi>t</mi><mo>+</mo><mi>φ</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">x(t) = A \\sin(2\\pi f t + \\varphi)</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">x</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">t</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">A</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mop\">sin</span><span class=\"mopen\">(</span><span class=\"mord\">2</span><span class=\"mord mathnormal\" style=\"margin-right:0.0359em;\">π</span><span class=\"mord mathnormal\" style=\"margin-right:0.1076em;\">f</span><span class=\"mord mathnormal\">t</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">φ</span><span class=\"mclose\">)</span></span></span></span>, sau pe\nrând separat:</p>\n<span class=\"katex-display\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>X</mi><mo stretchy=\"false\">(</mo><mi>f</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant=\"normal\">∞</mi></mrow><mrow><mo>+</mo><mi mathvariant=\"normal\">∞</mi></mrow></msubsup><mi>x</mi><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mn>2</mn><mi>π</mi><mi>f</mi><mi>t</mi></mrow></msup><mtext> </mtext><mi>d</mi><mi>t</mi></mrow><annotation encoding=\"application/x-tex\">X(f) = \\int_{-\\infty}^{+\\infty} x(t)\\, e^{-j 2\\pi f t}\\, dt</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.0785em;\">X</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\" style=\"margin-right:0.1076em;\">f</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:2.4915em;vertical-align:-0.9703em;\"></span><span class=\"mop\"><span class=\"mop op-symbol large-op\" style=\"margin-right:0.4445em;position:relative;top:-0.0011em;\">∫</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:1.5212em;\"><span style=\"top:-1.7881em;margin-left:-0.4445em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">−</span><span class=\"mord mtight\">∞</span></span></span></span><span style=\"top:-3.8129em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">+</span><span class=\"mord mtight\">∞</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.9703em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\">x</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">t</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\">e</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8991em;\"><span style=\"top:-3.113em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">−</span><span class=\"mord mathnormal mtight\" style=\"margin-right:0.0572em;\">j</span><span class=\"mord mtight\">2</span><span class=\"mord mathnormal mtight\" style=\"margin-right:0.0359em;\">π</span><span class=\"mord mathnormal mtight\" style=\"margin-right:0.1076em;\">f</span><span class=\"mord mathnormal mtight\">t</span></span></span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\">d</span><span class=\"mord mathnormal\">t</span></span></span></span></span>\n<p>Codul este evidențiat la fel:</p>\n<pre class=\"astro-code astro-code-themes github-light github-dark\" style=\"background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;\" tabindex=\"0\" data-language=\"python\"><code><span class=\"line\"><span style=\"color:#D73A49;--shiki-dark:#F97583\">def</span><span style=\"color:#6F42C1;--shiki-dark:#B392F0\"> rms</span><span style=\"color:#24292E;--shiki-dark:#E1E4E8\">(samples: list[</span><span style=\"color:#005CC5;--shiki-dark:#79B8FF\">float</span><span style=\"color:#24292E;--shiki-dark:#E1E4E8\">]) -&gt; </span><span style=\"color:#005CC5;--shiki-dark:#79B8FF\">float</span><span style=\"color:#24292E;--shiki-dark:#E1E4E8\">:</span></span>\n<span class=\"line\"><span style=\"color:#D73A49;--shiki-dark:#F97583\">    return</span><span style=\"color:#24292E;--shiki-dark:#E1E4E8\"> (</span><span style=\"color:#005CC5;--shiki-dark:#79B8FF\">sum</span><span style=\"color:#24292E;--shiki-dark:#E1E4E8\">(s </span><span style=\"color:#D73A49;--shiki-dark:#F97583\">*</span><span style=\"color:#24292E;--shiki-dark:#E1E4E8\"> s </span><span style=\"color:#D73A49;--shiki-dark:#F97583\">for</span><span style=\"color:#24292E;--shiki-dark:#E1E4E8\"> s </span><span style=\"color:#D73A49;--shiki-dark:#F97583\">in</span><span style=\"color:#24292E;--shiki-dark:#E1E4E8\"> samples) </span><span style=\"color:#D73A49;--shiki-dark:#F97583\">/</span><span style=\"color:#005CC5;--shiki-dark:#79B8FF\"> len</span><span style=\"color:#24292E;--shiki-dark:#E1E4E8\">(samples)) </span><span style=\"color:#D73A49;--shiki-dark:#F97583\">**</span><span style=\"color:#005CC5;--shiki-dark:#79B8FF\"> 0.5</span></span></code></pre>\n<h2 id=\"cum-îl-scriu\">Cum îl scriu</h2>\n<p>Scriu în <a href=\"https://obsidian.md\">Obsidian</a> direct în aceste dosare, așa că notița arată la fel cât\no scriu și după ce este publicată. Și listele de sarcini funcționează:</p>\n<ul class=\"contains-task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" checked disabled> Scrie notița</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> Adaugă o schemă</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> Recitește mâine, cu mintea limpede</li>\n</ul>"
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+---
+import { FOOTER, NAV, SOCIALS, type Lang } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = FOOTER[lang];
+const items = NAV[lang];
+const homeHref = lang === 'ro' ? '/ro/' : '/';
+const rssHref = lang === 'ro' ? '/ro/rss.xml' : '/rss.xml';
+const exploreLabel = lang === 'ro' ? 'Explorează' : 'Explore';
+---
+
+<footer
+  class="mt-auto border-t border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/50"
+>
+  <div class="mx-auto max-w-6xl px-4 py-12">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+      <div>
+        <a
+          href={homeHref}
+          class="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50"
+          >Kerven Hemrayev</a
+        >
+        <p class="mt-3 max-w-xs text-sm text-slate-600 dark:text-slate-400">{t.tagline}</p>
+        <p class="mt-4 inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-500">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 10c0 6.5-9 12-9 12s-9-5.5-9-12a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>{t.location}
+        </p>
+      </div>
+
+      <nav aria-label={exploreLabel}>
+        <h2 class="text-sm font-semibold text-slate-900 dark:text-slate-100">{t.explore}</h2>
+        <ul class="mt-3 space-y-2">
+          {
+            items.map((item) => (
+              <li>
+                <a
+                  href={item.path}
+                  class="text-sm text-slate-600 transition-colors hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-400"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="text-sm font-semibold text-slate-900 dark:text-slate-100">{t.elsewhere}</h2>
+        <ul class="mt-3 space-y-2">
+          <li>
+            <a
+              href={SOCIALS.instagram}
+              rel="me noopener"
+              target="_blank"
+              class="inline-flex items-center gap-2 text-sm text-slate-600 transition-colors hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-400"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5.5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"></circle>
+              </svg>Instagram</a
+            >
+          </li>
+          <li>
+            <a
+              href={SOCIALS.whatsapp}
+              rel="me noopener"
+              target="_blank"
+              class="inline-flex items-center gap-2 text-sm text-slate-600 transition-colors hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-400"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                ></path>
+              </svg>WhatsApp</a
+            >
+          </li>
+          <li>
+            <a
+              href={`mailto:${SOCIALS.email}`}
+              rel="me noopener"
+              target="_blank"
+              class="inline-flex items-center gap-2 text-sm text-slate-600 transition-colors hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-400"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m3 7 9 6 9-6"></path>
+              </svg>Email</a
+            >
+          </li>
+          <li>
+            <a
+              href={rssHref}
+              class="inline-flex items-center gap-2 text-sm text-slate-600 transition-colors hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-400"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 11a9 9 0 0 1 9 9"></path>
+                <path d="M4 4a16 16 0 0 1 16 16"></path>
+                <circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none"></circle>
+              </svg>RSS</a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="mt-10 flex flex-col gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:text-slate-500"
+    >
+      <p>{t.rights}</p>
+      <p>{t.built}</p>
+    </div>
+  </div>
+</footer>

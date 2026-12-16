@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import JournalIndex from '../../../components/JournalIndex.astro';
+import { JOURNAL } from '../../../lib/journal';
+
+const t = JOURNAL.ro;
+---
+
+<BaseLayout
+  lang="ro"
+  title={`${t.indexTitle} · Kerven Hemrayev`}
+  description={t.indexSubtitle}
+  path="/ro/blog/"
+  section="journal"
+  altEn="/blog/"
+  altRo="/ro/blog/"
+>
+  <JournalIndex locale="ro" />
+</BaseLayout>

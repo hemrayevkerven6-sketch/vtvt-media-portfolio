@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import content from '../content/pages/about.en.html?raw';
+---
+
+<BaseLayout lang="en" title="About · Kerven Hemrayev" description="Engineering student, multilingual communicator, and someone who learns by building." path="/about/" section="about">
+  <Fragment set:html={content} />
+</BaseLayout>

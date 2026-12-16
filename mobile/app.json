@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "KERVEN Notes",
+    "slug": "kerven-notes",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "kerven",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.mroxy.kervennotes",
+      "buildNumber": "2",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true,
+          "NSAllowsLocalNetworking": true
+        }
+      }
+    },
+    "android": {
+      "package": "com.mroxy.kervennotes",
+      "adaptiveIcon": {
+        "backgroundColor": "#0891b2",
+        "foregroundImage": "./assets/icon.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "af616230-e0a6-4e71-8efe-6cda541c19a9"
+      }
+    },
+    "owner": "saryk"
+  }
+}

@@ -1,0 +1,179 @@
+---
+import TagChip from './TagChip.astro';
+import {
+  JOURNAL,
+  formatDate,
+  journalBase,
+  noteTags,
+  type Note,
+  type SiteLang,
+} from '../lib/journal';
+
+interface Props {
+  note: Note;
+  locale: SiteLang;
+}
+
+const { note, locale } = Astro.props;
+const t = JOURNAL[locale];
+const base = journalBase(locale);
+const tags = noteTags(note, locale);
+---
+
+<article lang={note.lang}>
+  <header
+    class="relative isolate overflow-hidden border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/40"
+  >
+    <div class="bg-grid absolute inset-0 -z-10 opacity-70" aria-hidden="true"></div>
+    <div
+      class="absolute inset-0 -z-10 bg-gradient-to-b from-slate-50/20 to-slate-50 dark:from-slate-900/20 dark:to-slate-900/40"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="mx-auto max-w-3xl px-4 py-12 sm:py-16">
+      <a
+        href={`${base}/`}
+        class="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-400"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M19 12H5"></path>
+          <path d="m12 19-7-7 7-7"></path>
+        </svg>{t.allNotes}
+      </a>
+
+      <h1
+        class="font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-50"
+      >
+        {note.title}
+      </h1>
+      <p class="mt-4 text-lg text-slate-600 dark:text-slate-400">{note.description}</p>
+
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <time class="meta" datetime={note.date}>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+            <path d="M16 2v4"></path>
+            <path d="M8 2v4"></path>
+            <path d="M3 10h18"></path>
+          </svg>{formatDate(note.date, locale, 'long')}
+        </time>
+        <span class="meta">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v5l3 2"></path>
+          </svg>{t.minRead(note.readingMinutes)}
+        </span>
+      </div>
+
+      {
+        tags.length > 0 && (
+          <div class="mt-5">
+            <ul class="flex flex-wrap gap-1.5">
+              {tags.map((tag) => (
+                <li>
+                  <TagChip href={`${base}/tags/${tag.slug}/`} name={tag.name} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </header>
+
+  <div class="mx-auto max-w-3xl px-4 py-12">
+    {
+      note.coverImage && (
+        <img
+          src={note.coverImage}
+          alt={note.coverAlt ?? ''}
+          class="mb-10 w-full rounded-2xl border border-slate-200 object-cover dark:border-slate-800"
+        />
+      )
+    }
+
+    {
+      note.toc.length > 0 && (
+        <nav
+          class="mb-10 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 dark:border-slate-800 dark:bg-slate-900/40"
+          aria-label={t.onThisPage}
+        >
+          <h2 class="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-500">
+            {t.onThisPage}
+          </h2>
+          <ul class="mt-3 space-y-1.5">
+            {note.toc.map((entry) => (
+              <li>
+                <a
+                  href={`#${entry.id}`}
+                  class="text-sm text-slate-600 transition-colors hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-400"
+                >
+                  {entry.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+
+    <div
+      class="prose prose-slate max-w-none dark:prose-invert prose-headings:font-display prose-headings:tracking-tight prose-a:text-brand-700 prose-a:font-medium dark:prose-a:text-brand-400 prose-code:before:content-none prose-code:after:content-none prose-pre:bg-slate-900 prose-li:marker:text-brand-500"
+    >
+      <Fragment set:html={note.contentHtml} />
+    </div>
+
+    <div class="mt-12 border-t border-slate-200 pt-8 dark:border-slate-800">
+      <a href={`${base}/`} class="btn btn-secondary">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M19 12H5"></path>
+          <path d="m12 19-7-7 7-7"></path>
+        </svg>{t.allNotes}
+      </a>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,276 @@
+---
+import { NAV, counterpart, type Lang } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  path: string;
+  section?: string;
+}
+
+const { lang, path, section = '' } = Astro.props;
+
+const items = NAV[lang];
+const homeHref = lang === 'ro' ? '/ro/' : '/';
+const enHref = lang === 'en' ? path : counterpart(path, lang);
+const roHref = lang === 'ro' ? path : counterpart(path, lang);
+
+const desktopActive =
+  'bg-brand-50 text-brand-700 dark:bg-brand-950/60 dark:text-brand-300';
+const desktopIdle =
+  'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100';
+const mobileActive =
+  'bg-brand-50 text-brand-700 dark:bg-brand-950/60 dark:text-brand-300';
+const mobileIdle =
+  'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100';
+
+const languageActive =
+  'rounded-md bg-brand-600 px-2 py-1 text-xs font-semibold text-white';
+const languageIdle =
+  'rounded-md px-2 py-1 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-100';
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/85"
+  data-astro-cid-nen7h5rs
+>
+  <div class="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4" data-astro-cid-nen7h5rs>
+    <a
+      href={homeHref}
+      class="group flex items-center gap-2.5 font-display text-base font-bold tracking-tight text-slate-900 dark:text-slate-50"
+      data-astro-cid-nen7h5rs
+    >
+      <img
+        src="/logo.png"
+        alt=""
+        width="36"
+        height="36"
+        class="size-9 shrink-0 transition-transform duration-200 group-hover:scale-105"
+        data-astro-cid-nen7h5rs
+      />
+      <span class="hidden sm:inline" data-astro-cid-nen7h5rs>Kerven Hemrayev</span>
+    </a>
+
+    <nav class="ml-auto hidden items-center gap-1 lg:flex" aria-label="Menu" data-astro-cid-nen7h5rs>
+      {
+        items.map((item) => (
+          <a
+            href={item.path}
+            aria-current={section === item.key ? 'page' : undefined}
+            class:list={[
+              'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+              section === item.key ? desktopActive : desktopIdle,
+            ]}
+            data-astro-cid-nen7h5rs
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="ml-auto flex items-center gap-2 lg:ml-0" data-astro-cid-nen7h5rs>
+      <nav
+        class="inline-flex items-center gap-0.5 rounded-lg border border-slate-200 bg-white/60 p-0.5 dark:border-slate-700 dark:bg-slate-800/60"
+        aria-label={lang === 'ro' ? 'Alege limba' : 'Choose language'}
+      >
+        {
+          lang === 'en' ? (
+            <span aria-current="true" class={languageActive} title="English">EN</span>
+          ) : (
+            <a
+              href={enHref}
+              hreflang="en"
+              lang="en"
+              class={languageIdle}
+              title="English">EN</a>
+          )
+        }
+        {
+          lang === 'ro' ? (
+            <span aria-current="true" class={languageActive} title="Română">RO</span>
+          ) : (
+            <a href={roHref} hreflang="ro" lang="ro" class={languageIdle} title="Română"
+              >RO</a
+            >
+          )
+        }
+      </nav>
+
+      <button
+        id="theme-toggle"
+        type="button"
+        data-theme="system"
+        class="inline-flex size-9 items-center justify-center rounded-lg border border-slate-200 bg-white/60 text-slate-600 transition-colors hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400 dark:hover:text-slate-100"
+        aria-label="Switch between light and dark theme"
+        title="Theme"
+        data-astro-cid-l6lhmie6
+      >
+        <span class="theme-icon theme-icon-system" data-astro-cid-l6lhmie6>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+            <path d="M8 21h8"></path>
+            <path d="M12 17v4"></path>
+          </svg>
+        </span>
+        <span class="theme-icon theme-icon-light" data-astro-cid-l6lhmie6>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="M4.93 4.93l1.41 1.41"></path>
+            <path d="M17.66 17.66l1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="M6.34 17.66l-1.41 1.41"></path>
+            <path d="M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </span>
+        <span class="theme-icon theme-icon-dark" data-astro-cid-l6lhmie6>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </span>
+      </button>
+
+      <button
+        id="nav-toggle"
+        type="button"
+        class="inline-flex size-9 items-center justify-center rounded-lg border border-slate-200 bg-white/60 text-slate-600 transition-colors hover:text-slate-900 lg:hidden dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400 dark:hover:text-slate-100"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Open menu"
+        data-astro-cid-nen7h5rs
+      >
+        <span class="hamburger" aria-hidden="true" data-astro-cid-nen7h5rs>
+          <span class="hamburger-bar" data-astro-cid-nen7h5rs></span>
+          <span class="hamburger-bar" data-astro-cid-nen7h5rs></span>
+          <span class="hamburger-bar" data-astro-cid-nen7h5rs></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav" class="mobile-nav lg:hidden" data-open="false" inert data-astro-cid-nen7h5rs>
+    <nav class="mobile-nav-inner" aria-label="Menu" data-astro-cid-nen7h5rs>
+      <ul class="mx-auto max-w-6xl px-2 py-3" data-astro-cid-nen7h5rs>
+        {
+          items.map((item) => (
+            <li data-astro-cid-nen7h5rs>
+              <a
+                href={item.path}
+                aria-current={section === item.key ? 'page' : undefined}
+                class:list={[
+                  'block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
+                  section === item.key ? mobileActive : mobileIdle,
+                ]}
+                data-astro-cid-nen7h5rs
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const THEME_KEY = 'theme';
+  const themeOrder = ['system', 'light', 'dark'];
+  const root = document.documentElement;
+  const themeButton = document.getElementById('theme-toggle');
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function readTheme() {
+    try {
+      const stored = localStorage.getItem(THEME_KEY);
+      return stored === 'light' || stored === 'dark' ? stored : 'system';
+    } catch {
+      return 'system';
+    }
+  }
+
+  function applyTheme(theme) {
+    const dark = theme === 'dark' || (theme === 'system' && media.matches);
+    root.classList.toggle('dark', dark);
+    root.dataset.theme = theme;
+    if (themeButton) themeButton.dataset.theme = theme;
+  }
+
+  applyTheme(readTheme());
+
+  themeButton?.addEventListener('click', () => {
+    const next = themeOrder[(themeOrder.indexOf(readTheme()) + 1) % themeOrder.length];
+    try {
+      if (next === 'system') localStorage.removeItem(THEME_KEY);
+      else localStorage.setItem(THEME_KEY, next);
+    } catch {
+      /* private mode */
+    }
+    applyTheme(next);
+  });
+
+  media.addEventListener('change', () => {
+    if (readTheme() === 'system') applyTheme('system');
+  });
+
+  const openLabel = 'Open menu';
+  const closeLabel = 'Close menu';
+  const toggle = document.getElementById('nav-toggle');
+  const panel = document.getElementById('mobile-nav');
+
+  if (toggle && panel instanceof HTMLElement) {
+    const setOpen = (open) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? closeLabel : openLabel);
+      panel.dataset.open = String(open);
+      panel.inert = !open;
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    for (const link of panel.querySelectorAll('a')) {
+      link.addEventListener('click', () => setOpen(false));
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    });
+  }
+</script>

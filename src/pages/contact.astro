@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import content from '../content/pages/contact.en.html?raw';
+---
+
+<BaseLayout lang="en" title="Contact · Kerven Hemrayev" description="The fastest way to reach me is WhatsApp. I usually reply the same day." path="/contact/" section="contact">
+  <Fragment set:html={content} />
+</BaseLayout>

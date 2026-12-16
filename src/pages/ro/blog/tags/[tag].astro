@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import TagPage from '../../../../components/TagPage.astro';
+import { JOURNAL, tagsFor, type TagWithCount } from '../../../../lib/journal';
+
+export function getStaticPaths() {
+  const enTags = tagsFor('en');
+  return tagsFor('ro').map((tag) => {
+    const enTag = enTags.find((candidate) => candidate.id === tag.id);
+    return {
+      params: { tag: tag.slug },
+      props: { tag, enSlug: enTag?.slug ?? null },
+    };
+  });
+}
+
+interface Props {
+  tag: TagWithCount;
+  enSlug: string | null;
+}
+
+const { tag, enSlug } = Astro.props;
+const t = JOURNAL.ro;
+---
+
+<BaseLayout
+  lang="ro"
+  title={`Notițe cu eticheta "${tag.name}" · Kerven Hemrayev`}
+  description={t.taggedSubtitle}
+  path={`/ro/blog/tags/${tag.slug}/`}
+  section="journal"
+  altEn={enSlug ? `/blog/tags/${enSlug}/` : null}
+  altRo={`/ro/blog/tags/${tag.slug}/`}
+>
+  <TagPage locale="ro" tag={tag} />
+</BaseLayout>

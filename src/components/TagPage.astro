@@ -1,0 +1,90 @@
+---
+import JournalCard from './JournalCard.astro';
+import {
+  JOURNAL,
+  journalBase,
+  notesWithTag,
+  type SiteLang,
+  type TagWithCount,
+} from '../lib/journal';
+
+interface Props {
+  locale: SiteLang;
+  tag: TagWithCount;
+}
+
+const { locale, tag } = Astro.props;
+const t = JOURNAL[locale];
+const base = journalBase(locale);
+const notes = notesWithTag(tag.id, locale);
+---
+
+<header
+  class="relative isolate overflow-hidden border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/40"
+>
+  <div class="bg-grid absolute inset-0 -z-10 opacity-70" aria-hidden="true"></div>
+  <div
+    class="absolute inset-0 -z-10 bg-gradient-to-b from-slate-50/20 to-slate-50 dark:from-slate-900/20 dark:to-slate-900/40"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+    <a
+      href={`${base}/`}
+      class="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-400"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M19 12H5"></path>
+        <path d="m12 19-7-7 7-7"></path>
+      </svg>{t.allNotes}
+    </a>
+    <div class="flex items-start gap-4">
+      <span
+        class="hidden size-12 shrink-0 place-items-center rounded-xl border border-brand-200 bg-white text-brand-600 sm:grid dark:border-brand-900 dark:bg-slate-900 dark:text-brand-400"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"></path>
+          <circle cx="7" cy="7" r="1.3"></circle>
+        </svg>
+      </span>
+      <div>
+        <h1
+          class="font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-50"
+        >
+          {t.taggedTitle(tag.name)}
+        </h1>
+        <p class="mt-4 max-w-2xl text-lg text-slate-600 dark:text-slate-400">{t.taggedSubtitle}</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="py-14 sm:py-20">
+  <div class="mx-auto max-w-6xl px-4">
+    <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {notes.map((note) => <JournalCard note={note} locale={locale} />)}
+    </ul>
+  </div>
+</section>

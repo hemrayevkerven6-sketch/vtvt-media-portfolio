@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TagPage from '../../../components/TagPage.astro';
+import { JOURNAL, tagsFor, type TagWithCount } from '../../../lib/journal';
+
+export function getStaticPaths() {
+  const roTags = tagsFor('ro');
+  return tagsFor('en').map((tag) => {
+    const roTag = roTags.find((candidate) => candidate.id === tag.id);
+    return {
+      params: { tag: tag.slug },
+      props: { tag, roSlug: roTag?.slug ?? null },
+    };
+  });
+}
+
+interface Props {
+  tag: TagWithCount;
+  roSlug: string | null;
+}
+
+const { tag, roSlug } = Astro.props;
+const t = JOURNAL.en;
+---
+
+<BaseLayout
+  lang="en"
+  title={`Notes tagged "${tag.name}" · Kerven Hemrayev`}
+  description={t.taggedSubtitle}
+  path={`/blog/tags/${tag.slug}/`}
+  section="journal"
+  altEn={`/blog/tags/${tag.slug}/`}
+  altRo={roSlug ? `/ro/blog/tags/${roSlug}/` : null}
+>
+  <TagPage locale="en" tag={tag} />
+</BaseLayout>

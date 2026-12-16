@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+src/data/notes.live.json
+admin/.seed-credentials.txt
+admin/kerven-phone-qr.png
+mobile/.expo
+mobile/ios
+mobile/android
+.cloudflare-token
+.DS_Store

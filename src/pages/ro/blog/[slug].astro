@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import NoteArticle from '../../../components/NoteArticle.astro';
+import { getNote, notesFor, type Note } from '../../../lib/journal';
+
+export function getStaticPaths() {
+  return notesFor('ro').map((note) => ({
+    params: { slug: note.slug },
+    props: { note },
+  }));
+}
+
+interface Props {
+  note: Note;
+}
+
+const { note } = Astro.props;
+const path = `/ro/blog/${note.slug}/`;
+const enVersion = getNote(note.slug, 'en');
+---
+
+<BaseLayout
+  lang="ro"
+  title={`${note.title} · Kerven Hemrayev`}
+  description={note.description}
+  path={path}
+  section="journal"
+  ogType="article"
+  altEn={enVersion ? `/blog/${enVersion.slug}/` : null}
+  altRo={path}
+>
+  <NoteArticle note={note} locale="ro" />
+</BaseLayout>

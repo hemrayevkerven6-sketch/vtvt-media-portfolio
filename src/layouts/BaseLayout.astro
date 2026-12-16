@@ -1,0 +1,125 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { OG_LOCALE, RSS_TITLES, SITE, counterpart, type Lang } from '../lib/site';
+
+interface Props {
+  lang?: Lang;
+  title: string;
+  description: string;
+  /** Route path, e.g. "/about/". */
+  path: string;
+  section?: string;
+  ogType?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  /** Override the computed language alternates (use null to omit a link). */
+  altEn?: string | null;
+  altRo?: string | null;
+}
+
+const {
+  lang = 'en',
+  title,
+  description,
+  path,
+  section = '',
+  ogType = 'website',
+  ogImage = `${SITE.url}/og.jpg`,
+  noindex = false,
+  altEn,
+  altRo,
+} = Astro.props;
+
+const canonical = new URL(path, SITE.url).href;
+const other = counterpart(path, lang);
+const enUrl = altEn === null ? null : altEn ? new URL(altEn, SITE.url).href : lang === 'en' ? canonical : new URL(other, SITE.url).href;
+const roUrl = altRo === null ? null : altRo ? new URL(altRo, SITE.url).href : lang === 'ro' ? canonical : new URL(other, SITE.url).href;
+const rssHref = lang === 'ro' ? '/ro/rss.xml' : '/rss.xml';
+const skipLabel = lang === 'ro' ? 'Sari la conținut' : 'Skip to content';
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
+
+    <link rel="canonical" href={canonical} />
+    {enUrl && <link rel="alternate" hreflang="en" href={enUrl} />}
+    {roUrl && <link rel="alternate" hreflang="ro" href={roUrl} />}
+    <link rel="alternate" hreflang="x-default" href={enUrl ?? canonical} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={title} />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    <meta property="og:locale:alternate" content={OG_LOCALE[lang === 'en' ? 'ro' : 'en']} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={RSS_TITLES[lang]}
+      href={new URL(rssHref, SITE.url).href}
+    />
+
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var stored = localStorage.getItem('theme');
+          var isDark =
+            stored === 'dark' ||
+            (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          root.classList.toggle('dark', isDark);
+          root.dataset.theme = stored === 'light' || stored === 'dark' ? stored : 'system';
+        } catch (error) {
+          root.dataset.theme = 'system';
+        }
+      })();
+    </script>
+
+    <link rel="stylesheet" href="/_astro/BaseLayout.DXZoeLpA.css" />
+    <slot name="head" />
+  </head>
+
+  <body
+    class="flex min-h-screen flex-col bg-white font-sans text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-300"
+  >
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      >{skipLabel}</a
+    >
+
+    <Header lang={lang} path={path} section={section} />
+
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer lang={lang} />
+
+    <slot name="afterFooter" />
+  </body>
+</html>

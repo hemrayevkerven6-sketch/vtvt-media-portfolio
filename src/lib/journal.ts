@@ -85,7 +85,9 @@ export function tagsFor(locale: SiteLang): TagWithCount[] {
     name: tag[locale].name,
     slug: tag[locale].slug,
     count: notes.filter((n) => n.tags.includes(tag.id)).length,
-  })).filter((tag) => tag.count > 0);
+  }))
+    .filter((tag) => tag.count > 0)
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, locale === 'ro' ? 'ro' : 'en'));
 }
 
 export function tagById(id: string): TagDef | undefined {
@@ -200,7 +202,7 @@ export const JOURNAL: Record<SiteLang, JournalStrings> = {
     indexSubtitle:
       'Notițe scurte despre ce studiez, construiesc și învăț — de obicei scrise în aceeași zi.',
     allTags: 'Toate etichetele',
-    readNote: 'Citește notița',
+    readNote: 'Citește',
     allNotes: 'Toate notițele',
     minRead: (n) => `${n}min de citit`,
     onThisPage: 'Cuprins',

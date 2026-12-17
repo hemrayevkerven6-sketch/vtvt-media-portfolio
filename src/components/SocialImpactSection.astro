@@ -1,0 +1,537 @@
+---
+import type { Lang } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const COPY = {
+  en: {
+    eyebrow: 'Social impact',
+    title: 'Social Impact Projects',
+    intro: 'Projects that use research, technology and accessible information to support underserved communities.',
+    badge: 'Social Impact Project',
+    projectTitle: 'Project Initiator – Turkmen Student Support Initiative',
+    platformName: 'Rumyniyada Durmuş — digital information platform for Turkmen students in Romania',
+    location: 'Romania · TODO: start year – Present',
+    summary: 'A centralized online resource helping Turkmen students navigate life and higher education in Romania.',
+    roleTitle: 'Role & responsibilities',
+    bullets: [
+      'Identified challenges faced by Turkmen students adapting to life and higher education in Romania.',
+      'Initiated and independently launched a digital information platform in collaboration with another contributor.',
+      'Coordinated research and verification of information regarding university admissions, residence documentation, employment rights, and student support.',
+      'Contributed to translating and localizing official information into Turkmen for a linguistically underserved community.',
+      'Organized reliable sources, official references, and publication dates to ensure information accuracy.',
+      'Helped make essential information more accessible to students through a centralized online resource.',
+    ],
+    skills: ['Social impact', 'Research & verification', 'Translation & localization', 'Community support', 'Information accessibility'],
+    visit: 'Visit the platform',
+    videoCaption: 'Short video — Rumyniyada Durmuş',
+    imageCaption: 'App preview — Rumyniyada Durmuş',
+    openImage: 'Open the app screenshot in full screen',
+    close: 'Close',
+    dialogLabel: 'Rumyniyada Durmuş app screenshot',
+    videoLabel: 'Short promotional video for Rumyniyada Durmuş',
+  },
+  ro: {
+    eyebrow: 'Impact social',
+    title: 'Proiecte cu impact social',
+    intro: 'Proiecte care folosesc cercetarea, tehnologia și informația accesibilă pentru a sprijini comunități insuficient deservite.',
+    badge: 'Proiect cu impact social',
+    projectTitle: 'Inițiator de proiect – Inițiativă de sprijin pentru studenții turkmeni',
+    platformName: 'Rumyniyada Durmuş — platformă digitală de informare pentru studenții turkmeni din România',
+    location: 'România · TODO: an de început – Prezent',
+    summary: 'O resursă online centralizată care îi ajută pe studenții turkmeni să se orienteze în viața și învățământul superior din România.',
+    roleTitle: 'Rol și responsabilități',
+    bullets: [
+      'Am identificat provocările cu care se confruntă studenții turkmeni în adaptarea la viața și învățământul superior din România.',
+      'Am inițiat și lansat independent o platformă digitală de informare, în colaborare cu un alt contributor.',
+      'Am coordonat cercetarea și verificarea informațiilor privind admiterea la universitate, documentele de ședere, drepturile de angajare și sprijinul pentru studenți.',
+      'Am contribuit la traducerea și localizarea informațiilor oficiale în limba turkmenă pentru o comunitate lingvistică insuficient deservită.',
+      'Am organizat surse de încredere, referințe oficiale și date de publicare pentru a asigura acuratețea informațiilor.',
+      'Am contribuit la accesibilizarea informațiilor esențiale pentru studenți printr-o resursă online centralizată.',
+    ],
+    skills: ['Impact social', 'Cercetare și verificare', 'Traducere și localizare', 'Sprijin comunitar', 'Accesibilizarea informației'],
+    visit: 'Vizitează platforma',
+    videoCaption: 'Videoclip scurt — Rumyniyada Durmuş',
+    imageCaption: 'Previzualizare aplicație — Rumyniyada Durmuş',
+    openImage: 'Deschide captura aplicației la dimensiune completă',
+    close: 'Închide',
+    dialogLabel: 'Captură a aplicației Rumyniyada Durmuş',
+    videoLabel: 'Videoclip scurt promoțional pentru Rumyniyada Durmuş',
+  },
+} as const;
+
+const t = COPY[lang];
+const PIN = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 6.5-9 12-9 12s-9-5.5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+const EXT = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
+const X = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+---
+
+<section
+  id="social-impact"
+  class="border-b border-slate-200 py-14 sm:py-20 dark:border-slate-800"
+  data-lang={lang}
+>
+  <div class="mx-auto max-w-6xl px-4">
+    <header class="mb-10 max-w-2xl">
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
+        {t.title}
+      </h2>
+      <p class="mt-3 text-base text-slate-600 dark:text-slate-400">{t.intro}</p>
+    </header>
+
+    <article class="card social-card min-w-0">
+      <div class="social-layout">
+        <div class="social-media">
+          <figure class="social-figure">
+            <div class="social-video-frame">
+              <video
+                controls
+                playsinline
+                preload="metadata"
+                poster="/images/social-impact/rumyniyada-durmus-poster.webp"
+                width="576"
+                height="1024"
+                aria-label={t.videoLabel}
+              >
+                <source src="/videos/rumyniyada-durmus.mp4" type="video/mp4" />
+                <a href="/videos/rumyniyada-durmus.mp4">Rumyniyada Durmuş</a>
+              </video>
+            </div>
+            <figcaption>{t.videoCaption}</figcaption>
+          </figure>
+
+          <figure class="social-figure">
+            <button
+              type="button"
+              class="social-shot-btn"
+              id="social-shot-open"
+              aria-label={t.openImage}
+            >
+              <img
+                src="/images/social-impact/rumyniyada-durmus-app.webp"
+                alt={t.dialogLabel}
+                width="739"
+                height="1600"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <figcaption>{t.imageCaption}</figcaption>
+          </figure>
+        </div>
+
+        <div class="social-content">
+          <div class="social-topline">
+            <span class="chip-brand">{t.badge}</span>
+            <span class="social-meta">
+              <Fragment set:html={PIN} />{t.location}
+            </span>
+          </div>
+
+          <h3 class="social-title">{t.projectTitle}</h3>
+          <p class="social-platform">{t.platformName}</p>
+          <p class="social-summary">{t.summary}</p>
+
+          <div class="social-role">
+            <h4>{t.roleTitle}</h4>
+            <ul>
+              {t.bullets.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+
+          <ul class="social-skills">
+            {t.skills.map((skill) => <li>{skill}</li>)}
+          </ul>
+
+          <div class="social-actions">
+            <a
+              href="https://rumyniyadadurmush.dildendile.study/"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-primary"
+            >
+              {t.visit}
+              <Fragment set:html={EXT} />
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <dialog id="social-shot-dialog" class="social-shot-dialog" aria-label={t.dialogLabel}>
+    <button type="button" class="social-shot-close" id="social-shot-close" aria-label={t.close}>
+      <Fragment set:html={X} />
+    </button>
+    <img
+      src="/images/social-impact/rumyniyada-durmus-app.webp"
+      alt={t.dialogLabel}
+      width="739"
+      height="1600"
+    />
+  </dialog>
+</section>
+
+<script>
+  const section = document.getElementById('social-impact');
+  if (section) {
+    const dialog = document.getElementById('social-shot-dialog') as HTMLDialogElement | null;
+    const openBtn = document.getElementById('social-shot-open');
+    const closeBtn = document.getElementById('social-shot-close');
+
+    if (dialog && openBtn && closeBtn) {
+      openBtn.addEventListener('click', () => {
+        if (!dialog.open) dialog.showModal();
+        document.documentElement.classList.add('social-locked');
+      });
+      closeBtn.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog.addEventListener('close', () => {
+        document.documentElement.classList.remove('social-locked');
+        openBtn.focus();
+      });
+      dialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        dialog.close();
+      });
+    }
+  }
+</script>
+
+<style is:global>
+  html.social-locked {
+    overflow: hidden;
+  }
+
+  .social-card {
+    padding: clamp(1rem, 2.5vw, 1.75rem);
+  }
+
+  .social-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  .social-media {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+    align-items: start;
+    min-width: 0;
+  }
+
+  .social-figure {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .social-video-frame,
+  .social-shot-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    background: #020617;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    box-shadow: 0 14px 32px -20px rgba(15, 23, 42, 0.4);
+  }
+
+  .social-video-frame video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    background: #020617;
+  }
+
+  .social-shot-btn {
+    padding: 0;
+    cursor: zoom-in;
+    transition:
+      transform 0.22s ease,
+      border-color 0.22s ease,
+      box-shadow 0.22s ease;
+  }
+
+  .social-shot-btn:hover {
+    transform: translateY(-2px);
+    border-color: #67e8f9;
+    box-shadow: 0 16px 34px -18px rgba(8, 145, 178, 0.5);
+  }
+
+  .social-shot-btn:focus-visible {
+    outline: 2px solid #0891b2;
+    outline-offset: 2px;
+  }
+
+  .social-shot-btn img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .social-figure figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: #64748b;
+    text-align: center;
+  }
+
+  .social-content {
+    min-width: 0;
+  }
+
+  .social-topline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 0.9rem;
+  }
+
+  .social-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: #64748b;
+  }
+
+  .social-meta svg {
+    color: #0891b2;
+  }
+
+  .social-title {
+    margin: 0.9rem 0 0;
+    font-family: var(--font-display, 'Space Grotesk', ui-sans-serif, system-ui, sans-serif);
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+  }
+
+  .social-platform {
+    margin: 0.55rem 0 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #0e7490;
+  }
+
+  .social-summary {
+    margin: 0.75rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: #475569;
+  }
+
+  .social-role {
+    margin-top: 1.3rem;
+    padding: 1rem 1.15rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+  }
+
+  .social-role h4 {
+    margin: 0 0 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.12em;
+    color: #64748b;
+    text-transform: uppercase;
+  }
+
+  .social-role ul {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0;
+    padding-left: 1.1rem;
+    list-style: disc;
+  }
+
+  .social-role li {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: #475569;
+  }
+
+  .social-role li::marker {
+    color: #0891b2;
+  }
+
+  .social-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .social-skills li {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #0e7490;
+    background: #ecfeff;
+    border: 1px solid #a5f3fc;
+    border-radius: 999px;
+  }
+
+  .social-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.3rem;
+  }
+
+  .social-shot-dialog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 4rem 1rem;
+    overflow: auto;
+    background: rgba(2, 6, 23, 0.94);
+    border: 0;
+  }
+
+  .social-shot-dialog::backdrop {
+    background: rgba(2, 6, 23, 0.75);
+    backdrop-filter: blur(6px);
+  }
+
+  .social-shot-dialog img {
+    display: block;
+    width: auto;
+    max-width: min(739px, 100%);
+    height: auto;
+    max-height: calc(100dvh - 8rem);
+    margin: 0 auto;
+    border-radius: 1rem;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  }
+
+  .social-shot-close {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0;
+    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .social-shot-close:hover {
+    background: rgba(255, 255, 255, 0.26);
+  }
+
+  .social-shot-close:focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 1024px) {
+    .social-layout {
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: 2.25rem;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .social-media {
+      gap: 0.6rem;
+    }
+
+    .social-figure figcaption {
+      font-size: 0.7rem;
+    }
+  }
+
+  .dark .social-card {
+    background: #0f172a;
+    border-color: #1e293b;
+  }
+
+  .dark .social-video-frame,
+  .dark .social-shot-btn {
+    border-color: #1e293b;
+  }
+
+  .dark .social-shot-btn:hover {
+    border-color: #155e75;
+  }
+
+  .dark .social-title {
+    color: #f8fafc;
+  }
+
+  .dark .social-platform {
+    color: #22d3ee;
+  }
+
+  .dark .social-summary,
+  .dark .social-role li {
+    color: #cbd5e1;
+  }
+
+  .dark .social-meta,
+  .dark .social-figure figcaption {
+    color: #94a3b8;
+  }
+
+  .dark .social-role {
+    background: rgba(15, 23, 42, 0.55);
+    border-color: #1e293b;
+  }
+
+  .dark .social-role h4 {
+    color: #94a3b8;
+  }
+
+  .dark .social-skills li {
+    color: #67e8f9;
+    background: rgba(8, 51, 68, 0.5);
+    border-color: #155e75;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .social-shot-btn {
+      transition: none;
+    }
+
+    .social-shot-btn:hover {
+      transform: none;
+    }
+  }
+</style>

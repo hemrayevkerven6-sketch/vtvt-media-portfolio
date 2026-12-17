@@ -74,21 +74,21 @@ export interface FooterStrings {
 export const FOOTER: Record<Lang, FooterStrings> = {
   en: {
     tagline:
-      'Engineering student documenting what he learns, builds and figures out.',
+      'I am an automation engineering student documenting what I learn, build and figure out.',
     location: 'Ploiești, Romania',
     explore: 'Explore',
     elsewhere: 'Elsewhere',
     rights: '© 2026 Kerven Hemrayev. All rights reserved.',
-    built: 'Built with Astro, Tailwind CSS and a lot of curiosity.',
+    built: 'I built this site with Astro, Tailwind CSS and a lot of curiosity.',
   },
   ro: {
     tagline:
-      'Student inginer care documentează ce învață, construiește și descoperă.',
+      'Sunt student inginer în automatică și documentez ce învăț, construiesc și descopăr.',
     location: 'Ploiești, România',
     explore: 'Explorează',
     elsewhere: 'În altă parte',
     rights: '© 2026 Kerven Hemrayev. Toate drepturile rezervate.',
-    built: 'Construit cu Astro, Tailwind CSS și multă curiozitate.',
+    built: 'Am construit acest site cu Astro, Tailwind CSS și multă curiozitate.',
   },
 };
 

@@ -41,8 +41,13 @@ export interface TagWithCount extends TagDef {
   count: number;
 }
 
+/** Posts hidden from the public journal (both languages share these slugs). */
+const HIDDEN_NOTE_SLUGS = new Set(['2026-10-04-how-i-write-these-notes']);
+
 const ALL_TAGS = ((live?.notes?.length ? live.tags : seed.tags) as TagDef[]);
-const ALL_NOTES = ((live?.notes?.length ? live.notes : seed.notes) as unknown as Note[]);
+const ALL_NOTES = ((live?.notes?.length ? live.notes : seed.notes) as unknown as Note[]).filter(
+  (note) => !HIDDEN_NOTE_SLUGS.has(note.slug),
+);
 
 /** Languages shown in the international (English) journal. */
 export const INTERNATIONAL_LANGS: Exclude<NoteLang, 'ro'>[] = ['en', 'ru', 'tr', 'tk', 'de'];

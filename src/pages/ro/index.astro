@@ -1,8 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import VolunteeringSection from '../../components/VolunteeringSection.astro';
 import content from '../../content/pages/home.ro.html?raw';
+
+const [beforeVolunteering, afterVolunteering] = content.split('<!--VOLUNTEERING-->');
 ---
 
 <BaseLayout lang="ro" title="Kerven Hemrayev — Student inginer în automatică" description="Student inginer în automatică la UPG Ploiești, orientat spre PLC, HMI și SCADA." path="/ro/" section="home">
-  <Fragment set:html={content} />
+  <Fragment set:html={beforeVolunteering} />
+  <VolunteeringSection lang="ro" />
+  <Fragment set:html={afterVolunteering} />
 </BaseLayout>

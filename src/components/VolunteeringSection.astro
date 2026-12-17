@@ -1,0 +1,1224 @@
+---
+import {
+  VOLUNTEERING_EXPERIENCES,
+  VOLUNTEERING_UI,
+  type VolunteeringUi,
+} from '../data/volunteering';
+import type { Lang } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = VOLUNTEERING_UI[lang];
+const experiences = VOLUNTEERING_EXPERIENCES;
+
+const payload = {
+  experiences: experiences.map((exp) => ({
+    id: exp.id,
+    title: exp.title[lang],
+    category: exp.category[lang],
+    location: exp.location[lang],
+    date: exp.date[lang],
+    organization: exp.organization[lang],
+    description: exp.description[lang],
+    role: exp.role[lang],
+    skills: exp.skills[lang],
+    media: exp.media.map((m) => ({
+      src: m.src,
+      type: m.type,
+      alt: m.alt[lang],
+      caption: m.caption[lang],
+    })),
+  })),
+  ui: t,
+} satisfies { experiences: unknown[]; ui: VolunteeringUi };
+
+const json = JSON.stringify(payload).replace(/</g, '\\u003c');
+
+const PIN = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 6.5-9 12-9 12s-9-5.5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+const CAL = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>';
+const ARROW = '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+const X = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+---
+
+<section
+  id="volunteering"
+  class="vol-section border-y border-slate-200 bg-slate-50/70 py-14 sm:py-20 dark:border-slate-800 dark:bg-slate-900/30"
+  data-lang={lang}
+>
+  <div class="mx-auto max-w-6xl px-4">
+    <header class="mb-10 max-w-2xl">
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
+        {t.title}
+      </h2>
+      <p class="mt-3 text-base text-slate-600 dark:text-slate-400">{t.intro}</p>
+    </header>
+
+    <ul class="vol-grid">
+      {
+        experiences.map((exp) => (
+          <li>
+            <button
+              type="button"
+              class="vol-card"
+              data-vol-open={exp.id}
+              aria-haspopup="dialog"
+              aria-label={`${t.openLabel}: ${exp.title[lang]}`}
+            >
+              <span class="vol-cover">
+                <img
+                  src={exp.cover}
+                  alt={exp.coverAlt[lang]}
+                  width="720"
+                  height="500"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="vol-badge">{exp.category[lang]}</span>
+              </span>
+              <span class="vol-body">
+                <span class="vol-meta">
+                  <span><Fragment set:html={PIN} />{exp.location[lang]}</span>
+                  <span><Fragment set:html={CAL} />{exp.date[lang]}</span>
+                </span>
+                <span class="vol-title">{exp.title[lang]}</span>
+                <span class="vol-desc">{exp.description[lang]}</span>
+                <span class="vol-cta">{t.viewGallery} <Fragment set:html={ARROW} /></span>
+              </span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <dialog id="vol-dialog" class="vol-dialog" aria-labelledby="vol-dialog-title">
+    <div class="vol-dialog-shell" id="vol-shell">
+      <div class="vol-detail" id="vol-detail">
+        <div class="vol-detail-bar">
+          <button type="button" class="vol-backbtn" id="vol-close-detail">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            <span>{t.back}</span>
+          </button>
+          <button type="button" class="vol-iconbtn" id="vol-close-x" aria-label={t.close}>
+            <Fragment set:html={X} />
+          </button>
+        </div>
+        <div class="vol-detail-scroll" id="vol-detail-scroll">
+          <div id="vol-detail-content"></div>
+        </div>
+      </div>
+
+      <div
+        id="vol-lightbox"
+        class="vol-lightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-label={t.gallery}
+        hidden
+      >
+        <button type="button" class="vol-lb-close" id="vol-lb-close" aria-label={t.close}>
+          <Fragment set:html={X} />
+        </button>
+        <div class="vol-lb-counter" id="vol-lb-counter" aria-live="polite"></div>
+        <button type="button" class="vol-lb-nav vol-lb-prev" id="vol-lb-prev" aria-label={t.prev}>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <figure class="vol-lb-figure">
+          <img id="vol-lb-img" alt="" decoding="async" />
+          <figcaption id="vol-lb-caption"></figcaption>
+        </figure>
+        <button type="button" class="vol-lb-nav vol-lb-next" id="vol-lb-next" aria-label={t.next}>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script is:inline type="application/json" id="vol-data" set:html={json}></script>
+</section>
+
+<script>
+  const dataEl = document.getElementById('vol-data');
+  const root = document.getElementById('volunteering');
+
+  if (dataEl && root) {
+    const data = JSON.parse(dataEl.textContent || '{}');
+    const dialog = document.getElementById('vol-dialog') as HTMLDialogElement | null;
+    const shell = document.getElementById('vol-shell');
+    const detailContent = document.getElementById('vol-detail-content');
+    const detailScroll = document.getElementById('vol-detail-scroll');
+    const closeDetailBtn = document.getElementById('vol-close-detail');
+    const closeXBtn = document.getElementById('vol-close-x');
+    const lightbox = document.getElementById('vol-lightbox');
+    const lbClose = document.getElementById('vol-lb-close');
+    const lbPrev = document.getElementById('vol-lb-prev');
+    const lbNext = document.getElementById('vol-lb-next');
+    const lbImg = document.getElementById('vol-lb-img') as HTMLImageElement | null;
+    const lbCaption = document.getElementById('vol-lb-caption');
+    const lbCounter = document.getElementById('vol-lb-counter');
+
+    if (
+      dialog &&
+      shell &&
+      detailContent &&
+      detailScroll &&
+      closeDetailBtn &&
+      closeXBtn &&
+      lightbox &&
+      lbClose &&
+      lbPrev &&
+      lbNext &&
+      lbImg &&
+      lbCaption &&
+      lbCounter
+    ) {
+      let currentExp: { title: string; media: Array<{ src: string; type: string; alt: string; caption: string }> } | null = null;
+      let currentIndex = 0;
+      let lastTrigger: HTMLElement | null = null;
+      let mediaTrigger: HTMLElement | null = null;
+      let touchX: number | null = null;
+      let touchY: number | null = null;
+
+      const esc = (value: unknown) =>
+        String(value ?? '').replace(/[&<>"']/g, (ch) => {
+          switch (ch) {
+            case '&':
+              return '&amp;';
+            case '<':
+              return '&lt;';
+            case '>':
+              return '&gt;';
+            case '"':
+              return '&quot;';
+            default:
+              return '&#39;';
+          }
+        });
+
+      const pinIcon =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 6.5-9 12-9 12s-9-5.5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+      const calIcon =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>';
+      const orgIcon =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/><path d="M9 11h.01"/><path d="M15 11h.01"/></svg>';
+
+      const openDetail = (id: string, trigger: HTMLElement) => {
+        const exp = data.experiences?.find((item: { id: string }) => item.id === id);
+        if (!exp) return;
+        currentExp = exp;
+        lastTrigger = trigger;
+        const ui = data.ui;
+
+        detailContent.innerHTML = `
+          <div class="vol-detail-head">
+            <span class="vol-badge vol-badge-inline">${esc(exp.category)}</span>
+            <h2 id="vol-dialog-title" class="vol-detail-title">${esc(exp.title)}</h2>
+            <div class="vol-detail-meta">
+              <span>${pinIcon}${esc(exp.location)}</span>
+              <span>${calIcon}${esc(exp.date)}</span>
+              <span>${orgIcon}${esc(exp.organization)}</span>
+            </div>
+          </div>
+          <div class="vol-detail-body">
+            <div class="vol-detail-block">
+              <h3>${esc(ui.about)}</h3>
+              <p>${esc(exp.description)}</p>
+            </div>
+            <div class="vol-detail-grid">
+              <div class="vol-detail-block">
+                <h3>${esc(ui.role)}</h3>
+                <p>${esc(exp.role)}</p>
+              </div>
+              <div class="vol-detail-block">
+                <h3>${esc(ui.skills)}</h3>
+                <ul class="vol-skills">${exp.skills.map((skill: string) => `<li>${esc(skill)}</li>`).join('')}</ul>
+              </div>
+            </div>
+            <div class="vol-detail-block">
+              <h3>${esc(ui.media)} <span class="vol-count">(${exp.media.length})</span></h3>
+              <div class="vol-media-grid">
+                ${exp.media
+                  .map((m: { src: string; type: string; alt: string; caption: string }, i: number) => {
+                    const isCert = m.type === 'certificate';
+                    const typeLabel = isCert ? ui.certificate : ui.photo;
+                    return `<button type="button" class="vol-media-btn" data-media-index="${i}" aria-label="${esc(typeLabel)}: ${esc(m.caption)}">
+                      <span class="vol-media-thumb${isCert ? ' is-cert' : ''}">
+                        <img src="${esc(m.src)}" alt="${esc(m.alt)}" loading="lazy" decoding="async">
+                        <span class="vol-media-badge">${esc(typeLabel)}</span>
+                      </span>
+                      <span class="vol-media-cap">${esc(m.caption)}</span>
+                    </button>`;
+                  })
+                  .join('')}
+              </div>
+            </div>
+            <div class="vol-detail-footer">
+              <button type="button" class="vol-backbtn vol-backbtn-bottom" id="vol-back-bottom">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                <span>${esc(ui.back)}</span>
+              </button>
+            </div>
+          </div>`;
+
+        detailContent.querySelectorAll<HTMLButtonElement>('[data-media-index]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            openLightbox(Number(btn.dataset.mediaIndex), btn);
+          });
+        });
+        detailContent.querySelector('#vol-back-bottom')?.addEventListener('click', closeDetail);
+
+        detailScroll.scrollTop = 0;
+        lightbox.hidden = true;
+        if (!dialog.open) dialog.showModal();
+        document.documentElement.classList.add('vol-locked');
+        closeXBtn.focus();
+      };
+
+      const preloadNeighbours = () => {
+        if (!currentExp || currentExp.media.length < 2) return;
+        const len = currentExp.media.length;
+        [1, -1].forEach((step) => {
+          const item = currentExp?.media[(currentIndex + step + len) % len];
+          if (item) {
+            const img = new Image();
+            img.src = item.src;
+          }
+        });
+      };
+
+      const updateLightbox = () => {
+        if (!currentExp) return;
+        const item = currentExp.media[currentIndex];
+        if (!item) return;
+        const isCert = item.type === 'certificate';
+        lbImg.src = item.src;
+        lbImg.alt = item.alt;
+        lbImg.classList.toggle('is-cert', isCert);
+        lbCaption.textContent = item.caption;
+        lbCounter.textContent = `${currentIndex + 1} / ${currentExp.media.length}`;
+        const multiple = currentExp.media.length > 1;
+        lbPrev.hidden = !multiple;
+        lbNext.hidden = !multiple;
+        preloadNeighbours();
+      };
+
+      const openLightbox = (index: number, trigger?: HTMLElement) => {
+        if (!currentExp) return;
+        currentIndex = Math.min(Math.max(index, 0), currentExp.media.length - 1);
+        mediaTrigger = trigger || null;
+        updateLightbox();
+        lightbox.hidden = false;
+        lbClose.focus();
+      };
+
+      const closeLightbox = () => {
+        if (lightbox.hidden) return;
+        lightbox.hidden = true;
+        lbImg.removeAttribute('src');
+        if (mediaTrigger) {
+          mediaTrigger.focus();
+          mediaTrigger = null;
+        }
+      };
+
+      const stepMedia = (delta: number) => {
+        if (!currentExp || lightbox.hidden) return;
+        const len = currentExp.media.length;
+        if (len < 2) return;
+        currentIndex = (currentIndex + delta + len) % len;
+        updateLightbox();
+      };
+
+      const closeDetail = () => {
+        closeLightbox();
+        if (dialog.open) dialog.close();
+      };
+
+      root.querySelectorAll<HTMLButtonElement>('[data-vol-open]').forEach((button) => {
+        button.addEventListener('click', () => {
+          openDetail(button.dataset.volOpen || '', button);
+        });
+      });
+
+      closeDetailBtn.addEventListener('click', closeDetail);
+      closeXBtn.addEventListener('click', closeDetail);
+      lbClose.addEventListener('click', closeLightbox);
+      lbPrev.addEventListener('click', () => stepMedia(-1));
+      lbNext.addEventListener('click', () => stepMedia(1));
+
+      shell.addEventListener('click', (event) => {
+        if (event.target === shell && lightbox.hidden) closeDetail();
+      });
+
+      lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+
+      dialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        if (!lightbox.hidden) closeLightbox();
+        else closeDetail();
+      });
+
+      dialog.addEventListener('close', () => {
+        document.documentElement.classList.remove('vol-locked');
+        lightbox.hidden = true;
+        if (lastTrigger) {
+          lastTrigger.focus();
+          lastTrigger = null;
+        }
+        currentExp = null;
+      });
+
+      document.addEventListener(
+        'keydown',
+        (event) => {
+          if (!dialog.open) return;
+          if (!lightbox.hidden) {
+            if (event.key === 'ArrowRight') {
+              event.preventDefault();
+              stepMedia(1);
+            } else if (event.key === 'ArrowLeft') {
+              event.preventDefault();
+              stepMedia(-1);
+            } else if (event.key === 'Escape') {
+              event.preventDefault();
+              event.stopPropagation();
+              closeLightbox();
+            }
+          }
+        },
+        true,
+      );
+
+      lightbox.addEventListener(
+        'touchstart',
+        (event) => {
+          if (event.touches.length !== 1) return;
+          touchX = event.touches[0].clientX;
+          touchY = event.touches[0].clientY;
+        },
+        { passive: true },
+      );
+
+      lightbox.addEventListener(
+        'touchend',
+        (event) => {
+          if (touchX === null || touchY === null || event.changedTouches.length === 0) return;
+          const dx = event.changedTouches[0].clientX - touchX;
+          const dy = event.changedTouches[0].clientY - touchY;
+          touchX = null;
+          touchY = null;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+            stepMedia(dx < 0 ? 1 : -1);
+          }
+        },
+        { passive: true },
+      );
+    }
+  }
+</script>
+
+<style is:global>
+  html.vol-locked {
+    overflow: hidden;
+  }
+
+  .vol-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .vol-grid > li {
+    min-width: 0;
+    height: 100%;
+  }
+
+  .vol-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1.5rem;
+    cursor: pointer;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .vol-card:hover {
+    transform: translateY(-4px);
+    border-color: #67e8f9;
+    box-shadow: 0 18px 45px -22px rgba(8, 145, 178, 0.45);
+  }
+
+  .vol-card:focus-visible {
+    outline: 2px solid #0891b2;
+    outline-offset: 3px;
+  }
+
+  .vol-cover {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #e2e8f0;
+  }
+
+  .vol-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .vol-card:hover .vol-cover img {
+    transform: scale(1.04);
+  }
+
+  .vol-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #0e7490;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #a5f3fc;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+
+  .vol-cover .vol-badge {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+  }
+
+  .vol-badge-inline {
+    position: static;
+    background: #ecfeff;
+  }
+
+  .vol-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.25rem 1.35rem 1.4rem;
+  }
+
+  .vol-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.95rem;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: #64748b;
+  }
+
+  .vol-meta > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+  }
+
+  .vol-title {
+    margin-top: 0.65rem;
+    font-family: var(--font-display, 'Space Grotesk', ui-sans-serif, system-ui, sans-serif);
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: #0f172a;
+  }
+
+  .vol-desc {
+    display: -webkit-box;
+    flex: 1;
+    margin-top: 0.55rem;
+    overflow: hidden;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: #475569;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+  }
+
+  .vol-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #0e7490;
+  }
+
+  /* Dialog / detail view */
+  .vol-dialog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    color: inherit;
+    background: transparent;
+    border: 0;
+  }
+
+  .vol-dialog::backdrop {
+    background: rgba(2, 6, 23, 0.68);
+    backdrop-filter: blur(6px);
+  }
+
+  .vol-dialog-shell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: clamp(0px, 2vw, 1.5rem);
+    box-sizing: border-box;
+  }
+
+  .vol-detail {
+    display: flex;
+    flex-direction: column;
+    width: min(960px, 100%);
+    max-height: calc(100dvh - 3rem);
+    overflow: hidden;
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1.5rem;
+    box-shadow: 0 30px 80px -20px rgba(2, 6, 23, 0.55);
+    animation: volPop 0.22s ease both;
+  }
+
+  .vol-detail-bar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 1.15rem;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .vol-backbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.6rem;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+    background: transparent;
+    border: 0;
+    border-radius: 0.6rem;
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .vol-backbtn:hover {
+    color: #0e7490;
+    background: #ecfeff;
+  }
+
+  .vol-iconbtn {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    color: #64748b;
+    background: transparent;
+    border: 0;
+    border-radius: 0.65rem;
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .vol-iconbtn:hover {
+    color: #0f172a;
+    background: #e2e8f0;
+  }
+
+  .vol-backbtn:focus-visible,
+  .vol-iconbtn:focus-visible,
+  .vol-media-btn:focus-visible,
+  .vol-lb-nav:focus-visible,
+  .vol-lb-close:focus-visible {
+    outline: 2px solid #0891b2;
+    outline-offset: 2px;
+  }
+
+  .vol-detail-scroll {
+    overflow-y: auto;
+    padding: 1.75rem 1.9rem 2rem;
+    overscroll-behavior: contain;
+  }
+
+  .vol-detail-title {
+    margin: 0.8rem 0 0;
+    font-family: var(--font-display, 'Space Grotesk', ui-sans-serif, system-ui, sans-serif);
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+  }
+
+  .vol-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-top: 1rem;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: #64748b;
+  }
+
+  .vol-detail-meta > span {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .vol-detail-meta svg {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    color: #0891b2;
+  }
+
+  .vol-detail-body {
+    margin-top: 1.5rem;
+  }
+
+  .vol-detail-block + .vol-detail-block,
+  .vol-detail-grid + .vol-detail-block {
+    margin-top: 1.5rem;
+  }
+
+  .vol-detail-block h3 {
+    margin: 0 0 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.12em;
+    color: #64748b;
+    text-transform: uppercase;
+  }
+
+  .vol-count {
+    font-weight: 500;
+    letter-spacing: 0;
+    color: #94a3b8;
+    text-transform: none;
+  }
+
+  .vol-detail-block p {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: #475569;
+  }
+
+  .vol-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+    padding: 1.15rem 1.25rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+  }
+
+  .vol-detail-grid .vol-detail-block + .vol-detail-block {
+    margin-top: 0;
+  }
+
+  .vol-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .vol-skills li {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #0e7490;
+    background: #ecfeff;
+    border: 1px solid #a5f3fc;
+    border-radius: 999px;
+  }
+
+  .vol-media-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 0.25rem;
+  }
+
+  .vol-media-btn {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    cursor: zoom-in;
+    transition:
+      transform 0.22s ease,
+      border-color 0.22s ease,
+      box-shadow 0.22s ease;
+  }
+
+  .vol-media-btn:hover {
+    transform: translateY(-2px);
+    border-color: #67e8f9;
+    box-shadow: 0 12px 28px -18px rgba(8, 145, 178, 0.5);
+  }
+
+  .vol-media-thumb {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #e2e8f0;
+  }
+
+  .vol-media-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+
+  .vol-media-thumb.is-cert {
+    background: #f1f5f9;
+  }
+
+  .vol-media-thumb.is-cert img {
+    object-fit: contain;
+    padding: 0.55rem;
+  }
+
+  .vol-media-btn:hover .vol-media-thumb img {
+    transform: scale(1.035);
+  }
+
+  .vol-media-badge {
+    position: absolute;
+    top: 0.6rem;
+    left: 0.6rem;
+    padding: 0.22rem 0.55rem;
+    font-size: 0.66rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #0e7490;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #a5f3fc;
+    border-radius: 999px;
+  }
+
+  .vol-media-cap {
+    display: block;
+    padding: 0.7rem 0.8rem 0.8rem;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: #475569;
+  }
+
+  .vol-detail-footer {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 1.75rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .vol-backbtn-bottom {
+    color: #0e7490;
+    background: #ecfeff;
+    border: 1px solid #a5f3fc;
+  }
+
+  /* Lightbox */
+  .vol-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4.25rem 4.5rem 4rem;
+    background: rgba(2, 6, 23, 0.97);
+    animation: volFade 0.18s ease both;
+    box-sizing: border-box;
+  }
+
+  .vol-lightbox[hidden] {
+    display: none;
+  }
+
+  .vol-lb-figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    max-width: min(1100px, 100%);
+    max-height: 100%;
+    margin: 0;
+  }
+
+  .vol-lb-figure img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 11rem);
+    object-fit: contain;
+    background: #0f172a;
+    border-radius: 0.75rem;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  }
+
+  .vol-lb-figure img.is-cert {
+    background: #ffffff;
+  }
+
+  .vol-lb-figure figcaption {
+    max-width: 720px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #e2e8f0;
+    text-align: center;
+  }
+
+  .vol-lb-counter {
+    position: absolute;
+    top: 1.15rem;
+    left: 50%;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #f1f5f9;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    transform: translateX(-50%);
+    backdrop-filter: blur(6px);
+  }
+
+  .vol-lb-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0;
+    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .vol-lb-close:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  .vol-lb-nav {
+    position: absolute;
+    top: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    padding: 0;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    cursor: pointer;
+    transform: translateY(-50%);
+    backdrop-filter: blur(6px);
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .vol-lb-nav:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  .vol-lb-nav[hidden] {
+    display: none;
+  }
+
+  .vol-lb-prev {
+    left: 1.1rem;
+  }
+
+  .vol-lb-next {
+    right: 1.1rem;
+  }
+
+  @keyframes volFade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes volPop {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @media (min-width: 640px) {
+    .vol-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vol-media-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .vol-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 760px) {
+    .vol-detail-grid {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 639px) {
+    .vol-dialog-shell {
+      padding: 0;
+    }
+
+    .vol-detail {
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      border: 0;
+      border-radius: 0;
+    }
+
+    .vol-detail-bar {
+      padding: 0.7rem 0.85rem;
+    }
+
+    .vol-detail-scroll {
+      padding: 1.25rem 1.1rem 2rem;
+    }
+
+    .vol-media-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .vol-lightbox {
+      padding: 3.75rem 0.75rem 4.25rem;
+    }
+
+    .vol-lb-nav {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+
+    .vol-lb-prev {
+      left: 0.5rem;
+    }
+
+    .vol-lb-next {
+      right: 0.5rem;
+    }
+
+    .vol-lb-figure img {
+      max-height: calc(100dvh - 12rem);
+    }
+  }
+
+  .dark .vol-card,
+  .dark .vol-detail,
+  .dark .vol-media-btn {
+    background: #0f172a;
+    border-color: #1e293b;
+  }
+
+  .dark .vol-card:hover,
+  .dark .vol-media-btn:hover {
+    border-color: #155e75;
+  }
+
+  .dark .vol-cover,
+  .dark .vol-media-thumb {
+    background: #1e293b;
+  }
+
+  .dark .vol-media-thumb.is-cert {
+    background: #e2e8f0;
+  }
+
+  .dark .vol-badge,
+  .dark .vol-badge-inline {
+    color: #67e8f9;
+    background: rgba(15, 23, 42, 0.9);
+    border-color: #155e75;
+  }
+
+  .dark .vol-title,
+  .dark .vol-detail-title {
+    color: #f8fafc;
+  }
+
+  .dark .vol-desc,
+  .dark .vol-detail-block p,
+  .dark .vol-media-cap {
+    color: #cbd5e1;
+  }
+
+  .dark .vol-meta,
+  .dark .vol-detail-meta,
+  .dark .vol-detail-block h3 {
+    color: #94a3b8;
+  }
+
+  .dark .vol-cta,
+  .dark .vol-backbtn-bottom {
+    color: #22d3ee;
+  }
+
+  .dark .vol-detail-bar {
+    background: #0b1220;
+    border-bottom-color: #1e293b;
+  }
+
+  .dark .vol-backbtn {
+    color: #cbd5e1;
+  }
+
+  .dark .vol-backbtn:hover {
+    color: #67e8f9;
+    background: rgba(8, 51, 68, 0.5);
+  }
+
+  .dark .vol-iconbtn {
+    color: #94a3b8;
+  }
+
+  .dark .vol-iconbtn:hover {
+    color: #f8fafc;
+    background: #1e293b;
+  }
+
+  .dark .vol-detail-grid {
+    background: rgba(15, 23, 42, 0.55);
+    border-color: #1e293b;
+  }
+
+  .dark .vol-skills li,
+  .dark .vol-backbtn-bottom {
+    color: #67e8f9;
+    background: rgba(8, 51, 68, 0.5);
+    border-color: #155e75;
+  }
+
+  .dark .vol-detail-footer {
+    border-top-color: #1e293b;
+  }
+
+  .dark .vol-media-badge {
+    color: #67e8f9;
+    background: rgba(15, 23, 42, 0.9);
+    border-color: #155e75;
+  }
+
+  .dark .vol-count {
+    color: #64748b;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vol-card,
+    .vol-cover img,
+    .vol-detail,
+    .vol-lightbox,
+    .vol-media-btn,
+    .vol-media-thumb img {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .vol-card:hover,
+    .vol-card:hover .vol-cover img,
+    .vol-media-btn:hover,
+    .vol-media-btn:hover .vol-media-thumb img {
+      transform: none;
+    }
+  }
+</style>

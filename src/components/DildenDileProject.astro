@@ -1,0 +1,1512 @@
+---
+import type { Lang } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const COPY = {
+  en: {
+    title: 'Dilden Dile',
+    ongoing: 'Ongoing project',
+    role: 'Co-Founder & Product Developer',
+    shortDesc: 'Multilingual Language Learning Platform',
+    categories: ['Entrepreneurship', 'Product Development', 'Digital Marketing'],
+    cta: 'View project',
+    back: 'Back to projects',
+    close: 'Close',
+    prev: 'Previous image',
+    next: 'Next image',
+    dialogLabel: 'Project details: Dilden Dile',
+    galleryLabel: 'Dilden Dile image gallery',
+    aboutTitle: 'About Dilden Dile',
+    aboutText:
+      'Dilden Dile is an ongoing entrepreneurial and technology project that I co-founded and actively develop with my partner. It is a multilingual language-learning platform designed to make language education accessible through the Turkmen language. The platform aims to help people learn multiple languages without requiring English, Russian, or another intermediate language.',
+    includesTitle: 'The project includes',
+    includes: [
+      'Mobile application',
+      'Official website',
+      'Language-learning content and educational resources',
+      'Digital marketing and social media presence',
+    ],
+    statusTitle: 'Status & availability',
+    statusText: 'Ongoing — actively being developed and improved.',
+    availability: [
+      { label: 'Android', value: 'Available for download through the official website.' },
+      { label: 'iOS', value: 'Currently preparing for App Store release.' },
+    ],
+    websiteLabel: 'Official website',
+    websiteUrl: 'https://dildendile.study',
+    websiteDisplay: 'dildendile.study',
+    websiteCta: 'Visit dildendile.study',
+    roleTitle: 'My role & responsibilities',
+    roleAreas: [
+      {
+        title: 'Product Development',
+        items: [
+          'Developing and improving the mobile application.',
+          'Working on product features and user experience.',
+          'Managing educational content and platform improvements.',
+        ],
+      },
+      {
+        title: 'Business Development',
+        items: [
+          'Participating in product strategy and planning.',
+          'Working on product growth and long-term development.',
+          'Contributing to monetization and business operations.',
+        ],
+      },
+      {
+        title: 'Digital Marketing',
+        items: [
+          'Managing and developing the project’s social media presence.',
+          'Creating promotional content for TikTok and Instagram.',
+          'Presenting the application to potential users.',
+          'Promoting the platform and increasing awareness.',
+        ],
+      },
+      {
+        title: 'Product Management',
+        items: [
+          'Identifying areas for improvement.',
+          'Planning new features and updates.',
+          'Working on the overall product direction.',
+        ],
+      },
+    ],
+    visualsTitle: 'Project visuals',
+    productTitle: 'Product & Application',
+    productText: 'Mobile application and promotional video.',
+    videoLabel: 'Dilden Dile promotional video',
+    videoCaption: 'Dilden Dile promotional video.',
+    appCaption: 'Mobile application interface — lessons and progress.',
+    appAlt: 'Dilden Dile mobile application interface showing grammar lessons in the Sapaklar section',
+    appOpen: 'Open app interface screenshot in full screen',
+    websiteTitle: 'Website',
+    websiteText: 'Official website: dildendile.study.',
+    websiteCaption:
+      'Rumyniyada Durmuş — a website page hosted at sh.dildendile.study, on the dildendile.study domain.',
+    websiteAlt:
+      'Rumyniyada Durmuş website page on sh.dildendile.study showing daily life, rights and emergency information in Turkmen',
+    websiteOpen: 'Open website screenshot in full screen',
+    marketingTitle: 'Marketing & Social Media',
+    marketingText: 'Promotional content and social media presence on TikTok and Instagram.',
+    instaCaption: 'Dilden Dile on Instagram — @dildendile.study.',
+    instaAlt: 'Dilden Dile Instagram profile page showing bio, logo and post grid',
+    instaOpen: 'Open Instagram profile screenshot in full screen',
+    tiktokCaption: 'Dilden Dile on TikTok — @dildendile.study2.',
+    tiktokAlt: 'Dilden Dile TikTok profile page showing bio, logo and promotional video thumbnails',
+    tiktokOpen: 'Open TikTok profile screenshot in full screen',
+  },
+  ro: {
+    title: 'Dilden Dile',
+    ongoing: 'Proiect în desfășurare',
+    role: 'Cofondator și dezvoltator de produs',
+    shortDesc: 'Platformă multilingvă de învățare a limbilor',
+    categories: ['Antreprenoriat', 'Dezvoltare de produs', 'Marketing digital'],
+    cta: 'Vezi proiectul',
+    back: 'Înapoi la proiecte',
+    close: 'Închide',
+    prev: 'Imaginea anterioară',
+    next: 'Imaginea următoare',
+    dialogLabel: 'Detalii proiect: Dilden Dile',
+    galleryLabel: 'Galerie imagini Dilden Dile',
+    aboutTitle: 'Despre Dilden Dile',
+    aboutText:
+      'Dilden Dile este un proiect antreprenorial și tehnologic în desfășurare, cofondat și dezvoltat activ de mine împreună cu partenerul meu. Este o platformă multilingvă de învățare a limbilor, creată pentru a face educația lingvistică accesibilă prin limba turkmenă. Platforma urmărește să îi ajute pe oameni să învețe mai multe limbi fără a avea nevoie de engleză, rusă sau altă limbă intermediară.',
+    includesTitle: 'Proiectul include',
+    includes: [
+      'Aplicație mobilă',
+      'Site oficial',
+      'Conținut de învățare a limbilor și resurse educaționale',
+      'Marketing digital și prezență pe rețelele sociale',
+    ],
+    statusTitle: 'Stare și disponibilitate',
+    statusText: 'În desfășurare — dezvoltat și îmbunătățit activ.',
+    availability: [
+      { label: 'Android', value: 'Disponibil pentru descărcare prin site-ul oficial.' },
+      { label: 'iOS', value: 'În pregătire pentru lansarea în App Store.' },
+    ],
+    websiteLabel: 'Site oficial',
+    websiteUrl: 'https://dildendile.study',
+    websiteDisplay: 'dildendile.study',
+    websiteCta: 'Vizitează dildendile.study',
+    roleTitle: 'Rolul și responsabilitățile mele',
+    roleAreas: [
+      {
+        title: 'Dezvoltare de produs',
+        items: [
+          'Dezvolt și îmbunătățesc aplicația mobilă.',
+          'Lucrez la funcționalitățile produsului și la experiența utilizatorului.',
+          'Gestionez conținutul educațional și îmbunătățirile platformei.',
+        ],
+      },
+      {
+        title: 'Dezvoltare de business',
+        items: [
+          'Particip la strategia și planificarea produsului.',
+          'Lucrez la creșterea produsului și la dezvoltarea pe termen lung.',
+          'Contribui la monetizare și la operațiunile de business.',
+        ],
+      },
+      {
+        title: 'Marketing digital',
+        items: [
+          'Gestionez și dezvolt prezența proiectului pe rețelele sociale.',
+          'Creez conținut promoțional pentru TikTok și Instagram.',
+          'Prezint aplicația potențialilor utilizatori.',
+          'Promovez platforma și cresc vizibilitatea acesteia.',
+        ],
+      },
+      {
+        title: 'Management de produs',
+        items: [
+          'Identific domeniile care pot fi îmbunătățite.',
+          'Planific funcționalități și actualizări noi.',
+          'Lucrez la direcția generală a produsului.',
+        ],
+      },
+    ],
+    visualsTitle: 'Materiale vizuale',
+    productTitle: 'Produs și aplicație',
+    productText: 'Aplicația mobilă și videoclipul promoțional.',
+    videoLabel: 'Videoclip promoțional Dilden Dile',
+    videoCaption: 'Videoclip promoțional Dilden Dile.',
+    appCaption: 'Interfața aplicației mobile — lecții și progres.',
+    appAlt: 'Interfața aplicației mobile Dilden Dile care arată lecții de gramatică în secțiunea Sapaklar',
+    appOpen: 'Deschide captura interfeței aplicației la dimensiune completă',
+    websiteTitle: 'Site',
+    websiteText: 'Site oficial: dildendile.study.',
+    websiteCaption:
+      'Rumyniyada Durmuş — pagină de site găzduită la sh.dildendile.study, pe domeniul dildendile.study.',
+    websiteAlt:
+      'Pagina site-ului Rumyniyada Durmuş pe sh.dildendile.study care prezintă viața de zi cu zi, drepturile și informații de urgență în turkmenă',
+    websiteOpen: 'Deschide captura site-ului la dimensiune completă',
+    marketingTitle: 'Marketing și rețele sociale',
+    marketingText: 'Conținut promoțional și prezență pe TikTok și Instagram.',
+    instaCaption: 'Dilden Dile pe Instagram — @dildendile.study.',
+    instaAlt: 'Pagina de profil Instagram Dilden Dile cu bio, logo și grila de postări',
+    instaOpen: 'Deschide captura profilului de Instagram la dimensiune completă',
+    tiktokCaption: 'Dilden Dile pe TikTok — @dildendile.study2.',
+    tiktokAlt: 'Pagina de profil TikTok Dilden Dile cu bio, logo și miniaturi ale videoclipurilor promoționale',
+    tiktokOpen: 'Deschide captura profilului de TikTok la dimensiune completă',
+  },
+} as const;
+
+const t = COPY[lang];
+const logo = '/images/projects/dilden-dile/logo.webp';
+const imgBase = '/images/projects/dilden-dile';
+
+const images = [
+  { src: `${imgBase}/app-interface.webp`, alt: t.appAlt, caption: t.appCaption, openLabel: t.appOpen },
+  { src: `${imgBase}/website-rumyniyada.webp`, alt: t.websiteAlt, caption: t.websiteCaption, openLabel: t.websiteOpen },
+  { src: `${imgBase}/instagram-profile.webp`, alt: t.instaAlt, caption: t.instaCaption, openLabel: t.instaOpen },
+  { src: `${imgBase}/tiktok-profile.webp`, alt: t.tiktokAlt, caption: t.tiktokCaption, openLabel: t.tiktokOpen },
+];
+
+const EXT = '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
+const ARROW = '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+const X = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+const BACK = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>';
+const LINK = 'inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 transition-colors hover:text-brand-800 dark:text-brand-400 dark:hover:text-brand-300';
+---
+
+<article class="dd-card card min-w-0" id="project-dilden-dile">
+  <button
+    type="button"
+    class="dd-preview-btn"
+    id="dd-open"
+    aria-haspopup="dialog"
+    aria-label={`${t.cta}: ${t.title}`}
+  >
+    <span class="dd-cover">
+      <span class="dd-logo-wrap">
+        <img src={logo} alt={`${t.title} logo`} width="144" height="144" loading="lazy" decoding="async" />
+      </span>
+      <span class="dd-ongoing"><span class="dd-dot"></span>{t.ongoing}</span>
+    </span>
+    <span class="dd-body">
+      <span class="dd-title">{t.title}</span>
+      <span class="dd-role">{t.role}</span>
+      <span class="dd-desc">{t.shortDesc}</span>
+      <span class="dd-tags">
+        {t.categories.map((category) => <span class="dd-tag">{category}</span>)}
+      </span>
+      <span class="dd-cta">{t.cta} <Fragment set:html={ARROW} /></span>
+    </span>
+  </button>
+</article>
+
+<dialog id="dd-dialog" class="dd-dialog" aria-labelledby="dd-dialog-title">
+  <div class="dd-shell" id="dd-shell">
+    <div class="dd-detail" id="dd-detail">
+      <div class="dd-detail-bar">
+        <button type="button" class="dd-backbtn" id="dd-close-detail">
+          <Fragment set:html={BACK} />
+          <span>{t.back}</span>
+        </button>
+        <button type="button" class="dd-iconbtn" id="dd-close-x" aria-label={t.close}>
+          <Fragment set:html={X} />
+        </button>
+      </div>
+
+      <div class="dd-detail-scroll" id="dd-detail-scroll">
+        <div class="dd-detail-head">
+          <span class="dd-ongoing dd-ongoing-inline"><span class="dd-dot"></span>{t.ongoing}</span>
+          <h2 id="dd-dialog-title" class="dd-detail-title">{t.title}</h2>
+          <p class="dd-detail-role">{t.role}</p>
+          <p class="dd-detail-lead">{t.shortDesc}</p>
+        </div>
+
+        <div class="dd-block">
+          <h3>{t.aboutTitle}</h3>
+          <p class="dd-para">{t.aboutText}</p>
+          <h4 class="dd-subhead">{t.includesTitle}</h4>
+          <ul class="dd-includes">
+            {t.includes.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+
+        <div class="dd-status-box">
+          <h3>{t.statusTitle}</h3>
+          <p class="dd-status-line"><span class="dd-dot"></span>{t.statusText}</p>
+          <ul class="dd-availability">
+            {
+              t.availability.map((item) => (
+                <li>
+                  <strong>{item.label}:</strong> {item.value}
+                </li>
+              ))
+            }
+            <li>
+              <strong>{t.websiteLabel}:</strong>{' '}
+              <a href={t.websiteUrl} target="_blank" rel="noopener" class={LINK}>
+                {t.websiteDisplay} <Fragment set:html={EXT} />
+              </a>
+            </li>
+          </ul>
+          <a href={t.websiteUrl} target="_blank" rel="noopener" class="btn btn-primary dd-visit-btn">
+            {t.websiteCta} <Fragment set:html={EXT} />
+          </a>
+        </div>
+
+        <div class="dd-block">
+          <h3>{t.roleTitle}</h3>
+          <div class="dd-role-grid">
+            {
+              t.roleAreas.map((area) => (
+                <div class="dd-role-card">
+                  <h4>{area.title}</h4>
+                  <ul>
+                    {area.items.map((item) => <li>{item}</li>)}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="dd-block">
+          <h3>{t.visualsTitle}</h3>
+
+          <div class="dd-media-section">
+            <h4 class="dd-media-title">{t.productTitle}</h4>
+            <p class="dd-media-text">{t.productText}</p>
+            <div class="dd-product-grid">
+              <figure class="dd-video-figure">
+                <div class="dd-video-frame">
+                  <video
+                    controls
+                    playsinline
+                    preload="metadata"
+                    poster={`${imgBase}/promo-poster.webp`}
+                    width="1024"
+                    height="576"
+                    aria-label={t.videoLabel}
+                  >
+                    <source src="/videos/dilden-dile-promo.mp4" type="video/mp4" />
+                    <a href="/videos/dilden-dile-promo.mp4">Dilden Dile</a>
+                  </video>
+                </div>
+                <figcaption>{t.videoCaption}</figcaption>
+              </figure>
+              <figure class="dd-shot-figure">
+                <button
+                  type="button"
+                  class="dd-shot-btn"
+                  data-dd-media-index="0"
+                  aria-label={t.appOpen}
+                >
+                  <img
+                    src={images[0].src}
+                    alt={images[0].alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+                <figcaption>{images[0].caption}</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="dd-media-section">
+            <h4 class="dd-media-title">{t.websiteTitle}</h4>
+            <p class="dd-media-text">{t.websiteText}</p>
+            <figure class="dd-shot-figure dd-shot-single">
+              <button
+                type="button"
+                class="dd-shot-btn"
+                data-dd-media-index="1"
+                aria-label={t.websiteOpen}
+              >
+                <img
+                  src={images[1].src}
+                  alt={images[1].alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              <figcaption>{images[1].caption}</figcaption>
+            </figure>
+          </div>
+
+          <div class="dd-media-section">
+            <h4 class="dd-media-title">{t.marketingTitle}</h4>
+            <p class="dd-media-text">{t.marketingText}</p>
+            <div class="dd-social-grid">
+              <figure class="dd-shot-figure">
+                <button
+                  type="button"
+                  class="dd-shot-btn"
+                  data-dd-media-index="2"
+                  aria-label={t.instaOpen}
+                >
+                  <img
+                    src={images[2].src}
+                    alt={images[2].alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+                <figcaption>{images[2].caption}</figcaption>
+              </figure>
+              <figure class="dd-shot-figure">
+                <button
+                  type="button"
+                  class="dd-shot-btn"
+                  data-dd-media-index="3"
+                  aria-label={t.tiktokOpen}
+                >
+                  <img
+                    src={images[3].src}
+                    alt={images[3].alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+                <figcaption>{images[3].caption}</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="dd-detail-footer">
+          <button type="button" class="dd-backbtn dd-backbtn-bottom" id="dd-back-bottom">
+            <Fragment set:html={BACK} />
+            <span>{t.back}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="dd-lightbox"
+      class="dd-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label={t.galleryLabel}
+      hidden
+    >
+      <button type="button" class="dd-lb-close" id="dd-lb-close" aria-label={t.close}>
+        <Fragment set:html={X} />
+      </button>
+      <div class="dd-lb-counter" id="dd-lb-counter" aria-live="polite"></div>
+      <button type="button" class="dd-lb-nav dd-lb-prev" id="dd-lb-prev" aria-label={t.prev}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <figure class="dd-lb-figure">
+        <img id="dd-lb-img" alt="" decoding="async" />
+        <figcaption id="dd-lb-caption"></figcaption>
+      </figure>
+      <button type="button" class="dd-lb-nav dd-lb-next" id="dd-lb-next" aria-label={t.next}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const ddOpen = document.getElementById('dd-open');
+  if (ddOpen) {
+    const dialog = document.getElementById('dd-dialog') as HTMLDialogElement | null;
+    const shell = document.getElementById('dd-shell');
+    const scroll = document.getElementById('dd-detail-scroll');
+    const closeDetailBtn = document.getElementById('dd-close-detail');
+    const closeXBtn = document.getElementById('dd-close-x');
+    const lightbox = document.getElementById('dd-lightbox');
+    const lbClose = document.getElementById('dd-lb-close');
+    const lbPrev = document.getElementById('dd-lb-prev');
+    const lbNext = document.getElementById('dd-lb-next');
+    const lbImg = document.getElementById('dd-lb-img') as HTMLImageElement | null;
+    const lbCaption = document.getElementById('dd-lb-caption');
+    const lbCounter = document.getElementById('dd-lb-counter');
+
+    if (
+      dialog &&
+      shell &&
+      scroll &&
+      closeDetailBtn &&
+      closeXBtn &&
+      lightbox &&
+      lbClose &&
+      lbPrev &&
+      lbNext &&
+      lbImg &&
+      lbCaption &&
+      lbCounter
+    ) {
+      const mediaButtons = Array.from(dialog.querySelectorAll<HTMLButtonElement>('[data-dd-media-index]'));
+      const media = mediaButtons.map((button) => {
+        const img = button.querySelector('img');
+        const cap = button.closest('figure')?.querySelector('figcaption');
+        return {
+          src: img?.getAttribute('src') || '',
+          alt: img?.getAttribute('alt') || '',
+          caption: cap?.textContent?.trim() || '',
+        };
+      });
+
+      let currentIndex = 0;
+      let mediaTrigger: HTMLElement | null = null;
+      let touchX: number | null = null;
+      let touchY: number | null = null;
+
+      const openDetail = () => {
+        if (!dialog.open) dialog.showModal();
+        document.documentElement.classList.add('dd-locked');
+        closeXBtn.focus();
+      };
+
+      const closeDetail = () => {
+        closeLightbox();
+        if (dialog.open) dialog.close();
+      };
+
+      const preloadNeighbours = () => {
+        if (media.length < 2) return;
+        [1, -1].forEach((step) => {
+          const item = media[(currentIndex + step + media.length) % media.length];
+          if (item?.src) {
+            const img = new Image();
+            img.src = item.src;
+          }
+        });
+      };
+
+      const updateLightbox = () => {
+        const item = media[currentIndex];
+        if (!item) return;
+        lbImg.src = item.src;
+        lbImg.alt = item.alt;
+        lbCaption.textContent = item.caption;
+        lbCounter.textContent = `${currentIndex + 1} / ${media.length}`;
+        const multiple = media.length > 1;
+        lbPrev.hidden = !multiple;
+        lbNext.hidden = !multiple;
+        preloadNeighbours();
+      };
+
+      const openLightbox = (index: number, trigger: HTMLElement) => {
+        currentIndex = Math.min(Math.max(index, 0), media.length - 1);
+        mediaTrigger = trigger;
+        updateLightbox();
+        lightbox.hidden = false;
+        lbClose.focus();
+      };
+
+      const closeLightbox = () => {
+        if (lightbox.hidden) return;
+        lightbox.hidden = true;
+        lbImg.removeAttribute('src');
+        if (mediaTrigger) {
+          mediaTrigger.focus();
+          mediaTrigger = null;
+        }
+      };
+
+      const stepMedia = (delta: number) => {
+        if (lightbox.hidden || media.length < 2) return;
+        currentIndex = (currentIndex + delta + media.length) % media.length;
+        updateLightbox();
+      };
+
+      ddOpen.addEventListener('click', openDetail);
+      closeDetailBtn.addEventListener('click', closeDetail);
+      closeXBtn.addEventListener('click', closeDetail);
+      scroll.querySelector('#dd-back-bottom')?.addEventListener('click', closeDetail);
+
+      mediaButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          openLightbox(Number(button.dataset.ddMediaIndex), button);
+        });
+      });
+
+      lbClose.addEventListener('click', closeLightbox);
+      lbPrev.addEventListener('click', () => stepMedia(-1));
+      lbNext.addEventListener('click', () => stepMedia(1));
+
+      shell.addEventListener('click', (event) => {
+        if (event.target === shell && lightbox.hidden) closeDetail();
+      });
+
+      lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+
+      dialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        if (!lightbox.hidden) closeLightbox();
+        else closeDetail();
+      });
+
+      dialog.addEventListener('close', () => {
+        document.documentElement.classList.remove('dd-locked');
+        lightbox.hidden = true;
+        ddOpen.focus();
+      });
+
+      document.addEventListener(
+        'keydown',
+        (event) => {
+          if (!dialog.open) return;
+          if (!lightbox.hidden) {
+            if (event.key === 'ArrowRight') {
+              event.preventDefault();
+              stepMedia(1);
+            } else if (event.key === 'ArrowLeft') {
+              event.preventDefault();
+              stepMedia(-1);
+            } else if (event.key === 'Escape') {
+              event.preventDefault();
+              event.stopPropagation();
+              closeLightbox();
+            }
+          }
+        },
+        true,
+      );
+
+      lightbox.addEventListener(
+        'touchstart',
+        (event) => {
+          if (event.touches.length !== 1) return;
+          touchX = event.touches[0].clientX;
+          touchY = event.touches[0].clientY;
+        },
+        { passive: true },
+      );
+
+      lightbox.addEventListener(
+        'touchend',
+        (event) => {
+          if (touchX === null || touchY === null || event.changedTouches.length === 0) return;
+          const dx = event.changedTouches[0].clientX - touchX;
+          const dy = event.changedTouches[0].clientY - touchY;
+          touchX = null;
+          touchY = null;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+            stepMedia(dx < 0 ? 1 : -1);
+          }
+        },
+        { passive: true },
+      );
+    }
+  }
+</script>
+
+<style is:global>
+  html.dd-locked {
+    overflow: hidden;
+  }
+
+  .dd-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .dd-card:hover {
+    transform: translateY(-4px);
+    border-color: #67e8f9;
+    box-shadow: 0 18px 45px -22px rgba(8, 145, 178, 0.45);
+  }
+
+  .dd-preview-btn {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .dd-preview-btn:focus-visible {
+    outline: 2px solid #0891b2;
+    outline-offset: 3px;
+  }
+
+  .dd-cover {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 7;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 25% 15%, rgba(6, 182, 212, 0.3), transparent 55%),
+      radial-gradient(circle at 80% 85%, rgba(34, 197, 94, 0.2), transparent 50%),
+      linear-gradient(135deg, #0b1220 0%, #083344 100%);
+  }
+
+  .dd-logo-wrap {
+    display: grid;
+    place-items: center;
+    width: 5.25rem;
+    height: 5.25rem;
+    overflow: hidden;
+    background: #0b1220;
+    border: 1px solid rgba(165, 243, 252, 0.25);
+    border-radius: 1.35rem;
+    box-shadow: 0 16px 35px -14px rgba(2, 6, 23, 0.75);
+  }
+
+  .dd-logo-wrap img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .dd-ongoing {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #0e7490;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #a5f3fc;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+
+  .dd-cover .dd-ongoing {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+  }
+
+  .dd-dot {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 0.45rem;
+    height: 0.45rem;
+    background: #22c55e;
+    border-radius: 999px;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.16);
+  }
+
+  .dd-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.25rem 1.35rem 1.4rem;
+  }
+
+  .dd-title {
+    font-family: var(--font-display, 'Space Grotesk', ui-sans-serif, system-ui, sans-serif);
+    font-size: clamp(1.55rem, 1.9vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+  }
+
+  .dd-role {
+    margin-top: 0.35rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #0e7490;
+  }
+
+  .dd-desc {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #475569;
+  }
+
+  .dd-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+  }
+
+  .dd-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #0e7490;
+    background: #ecfeff;
+    border: 1px solid #a5f3fc;
+    border-radius: 999px;
+  }
+
+  .dd-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #0e7490;
+  }
+
+  /* Detail dialog */
+  .dd-dialog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    color: inherit;
+    background: transparent;
+    border: 0;
+  }
+
+  .dd-dialog::backdrop {
+    background: rgba(2, 6, 23, 0.68);
+    backdrop-filter: blur(6px);
+  }
+
+  .dd-shell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: clamp(0px, 2vw, 1.5rem);
+    box-sizing: border-box;
+  }
+
+  .dd-detail {
+    display: flex;
+    flex-direction: column;
+    width: min(960px, 100%);
+    max-height: calc(100dvh - 3rem);
+    overflow: hidden;
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1.5rem;
+    box-shadow: 0 30px 80px -20px rgba(2, 6, 23, 0.55);
+    animation: ddPop 0.22s ease both;
+  }
+
+  .dd-detail-bar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 1.15rem;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .dd-backbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.6rem;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+    background: transparent;
+    border: 0;
+    border-radius: 0.6rem;
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .dd-backbtn:hover {
+    color: #0e7490;
+    background: #ecfeff;
+  }
+
+  .dd-iconbtn {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    color: #64748b;
+    background: transparent;
+    border: 0;
+    border-radius: 0.65rem;
+    cursor: pointer;
+  }
+
+  .dd-iconbtn:hover {
+    color: #0f172a;
+    background: #e2e8f0;
+  }
+
+  .dd-backbtn:focus-visible,
+  .dd-iconbtn:focus-visible,
+  .dd-shot-btn:focus-visible,
+  .dd-lb-nav:focus-visible,
+  .dd-lb-close:focus-visible {
+    outline: 2px solid #0891b2;
+    outline-offset: 2px;
+  }
+
+  .dd-detail-scroll {
+    overflow-y: auto;
+    padding: 1.75rem 1.9rem 2rem;
+    overscroll-behavior: contain;
+  }
+
+  .dd-ongoing-inline {
+    position: static;
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #15803d;
+  }
+
+  .dd-detail-title {
+    margin: 0.75rem 0 0;
+    font-family: var(--font-display, 'Space Grotesk', ui-sans-serif, system-ui, sans-serif);
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: #0f172a;
+  }
+
+  .dd-detail-role {
+    margin: 0.4rem 0 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #0e7490;
+  }
+
+  .dd-detail-lead {
+    margin: 0.4rem 0 0;
+    font-size: 0.95rem;
+    color: #64748b;
+  }
+
+  .dd-block {
+    margin-top: 1.6rem;
+  }
+
+  .dd-block > h3,
+  .dd-status-box > h3 {
+    margin: 0 0 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.12em;
+    color: #64748b;
+    text-transform: uppercase;
+  }
+
+  .dd-para {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: #475569;
+  }
+
+  .dd-subhead {
+    margin: 1rem 0 0.45rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  .dd-includes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dd-includes li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: #475569;
+  }
+
+  .dd-includes li::before {
+    content: '';
+    flex-shrink: 0;
+    width: 0.35rem;
+    height: 0.35rem;
+    margin-top: 0.5rem;
+    background: #0891b2;
+    border-radius: 999px;
+  }
+
+  .dd-status-box {
+    margin-top: 1.5rem;
+    padding: 1.15rem 1.25rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+  }
+
+  .dd-status-line {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #15803d;
+  }
+
+  .dd-availability {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0.8rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: #475569;
+  }
+
+  .dd-availability strong {
+    color: #334155;
+    font-weight: 600;
+  }
+
+  .dd-visit-btn {
+    margin-top: 1rem;
+  }
+
+  .dd-role-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .dd-role-card {
+    padding: 1rem 1.1rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+  }
+
+  .dd-role-card h4 {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-display, 'Space Grotesk', ui-sans-serif, system-ui, sans-serif);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .dd-role-card ul {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+    padding-left: 1rem;
+    list-style: disc;
+  }
+
+  .dd-role-card li {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: #475569;
+  }
+
+  .dd-role-card li::marker {
+    color: #0891b2;
+  }
+
+  .dd-media-section + .dd-media-section {
+    margin-top: 1.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .dd-media-title {
+    margin: 0;
+    font-family: var(--font-display, 'Space Grotesk', ui-sans-serif, system-ui, sans-serif);
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .dd-media-text {
+    margin: 0.25rem 0 0.75rem;
+    font-size: 0.84rem;
+    color: #64748b;
+  }
+
+  .dd-product-grid,
+  .dd-social-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .dd-video-figure,
+  .dd-shot-figure {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .dd-video-frame {
+    overflow: hidden;
+    background: #020617;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    box-shadow: 0 14px 32px -20px rgba(15, 23, 42, 0.4);
+  }
+
+  .dd-video-frame video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #020617;
+  }
+
+  .dd-shot-btn {
+    display: block;
+    width: 100%;
+    max-height: 30rem;
+    padding: 0;
+    overflow: auto;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    cursor: zoom-in;
+    transition:
+      transform 0.22s ease,
+      border-color 0.22s ease,
+      box-shadow 0.22s ease;
+  }
+
+  .dd-shot-btn:hover {
+    transform: translateY(-2px);
+    border-color: #67e8f9;
+    box-shadow: 0 16px 34px -18px rgba(8, 145, 178, 0.45);
+  }
+
+  .dd-shot-btn img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .dd-shot-single {
+    max-width: 22rem;
+  }
+
+  .dd-video-figure figcaption,
+  .dd-shot-figure figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.76rem;
+    line-height: 1.45;
+    color: #64748b;
+  }
+
+  .dd-detail-footer {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 1.75rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .dd-backbtn-bottom {
+    color: #0e7490;
+    background: #ecfeff;
+    border: 1px solid #a5f3fc;
+  }
+
+  /* Lightbox */
+  .dd-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4.25rem 4.5rem 4rem;
+    background: rgba(2, 6, 23, 0.97);
+    animation: ddFade 0.18s ease both;
+    box-sizing: border-box;
+  }
+
+  .dd-lightbox[hidden] {
+    display: none;
+  }
+
+  .dd-lb-figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    max-width: min(1100px, 100%);
+    max-height: 100%;
+    margin: 0;
+  }
+
+  .dd-lb-figure img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 11rem);
+    object-fit: contain;
+    background: #0f172a;
+    border-radius: 0.75rem;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  }
+
+  .dd-lb-figure figcaption {
+    max-width: 720px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #e2e8f0;
+    text-align: center;
+  }
+
+  .dd-lb-counter {
+    position: absolute;
+    top: 1.15rem;
+    left: 50%;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #f1f5f9;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    transform: translateX(-50%);
+    backdrop-filter: blur(6px);
+  }
+
+  .dd-lb-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0;
+    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .dd-lb-nav {
+    position: absolute;
+    top: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    padding: 0;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    cursor: pointer;
+    transform: translateY(-50%);
+    backdrop-filter: blur(6px);
+  }
+
+  .dd-lb-nav:hover,
+  .dd-lb-close:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  .dd-lb-nav[hidden] {
+    display: none;
+  }
+
+  .dd-lb-prev {
+    left: 1.1rem;
+  }
+
+  .dd-lb-next {
+    right: 1.1rem;
+  }
+
+  @keyframes ddFade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes ddPop {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @media (min-width: 640px) {
+    .dd-includes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dd-role-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dd-product-grid,
+    .dd-social-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 639px) {
+    .dd-shell {
+      padding: 0;
+    }
+
+    .dd-detail {
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      border: 0;
+      border-radius: 0;
+    }
+
+    .dd-detail-bar {
+      padding: 0.7rem 0.85rem;
+    }
+
+    .dd-detail-scroll {
+      padding: 1.25rem 1.1rem 2rem;
+    }
+
+    .dd-shot-btn {
+      max-height: 24rem;
+    }
+
+    .dd-lightbox {
+      padding: 3.75rem 0.75rem 4.25rem;
+    }
+
+    .dd-lb-nav {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+
+    .dd-lb-prev {
+      left: 0.5rem;
+    }
+
+    .dd-lb-next {
+      right: 0.5rem;
+    }
+
+    .dd-lb-figure img {
+      max-height: calc(100dvh - 12rem);
+    }
+  }
+
+  .dark .dd-card,
+  .dark .dd-detail {
+    background: #0f172a;
+    border-color: #1e293b;
+  }
+
+  .dark .dd-card:hover {
+    border-color: #155e75;
+  }
+
+  .dark .dd-title,
+  .dark .dd-detail-title,
+  .dark .dd-role-card h4,
+  .dark .dd-media-title {
+    color: #f8fafc;
+  }
+
+  .dark .dd-role,
+  .dark .dd-detail-role,
+  .dark .dd-cta,
+  .dark .dd-backbtn-bottom {
+    color: #22d3ee;
+  }
+
+  .dark .dd-desc,
+  .dark .dd-detail-lead,
+  .dark .dd-para,
+  .dark .dd-includes li,
+  .dark .dd-availability,
+  .dark .dd-role-card li {
+    color: #cbd5e1;
+  }
+
+  .dark .dd-detail-lead,
+  .dark .dd-media-text,
+  .dark .dd-video-figure figcaption,
+  .dark .dd-shot-figure figcaption,
+  .dark .dd-block > h3,
+  .dark .dd-status-box > h3 {
+    color: #94a3b8;
+  }
+
+  .dark .dd-subhead,
+  .dark .dd-availability strong {
+    color: #e2e8f0;
+  }
+
+  .dark .dd-detail-bar {
+    background: #0b1220;
+    border-bottom-color: #1e293b;
+  }
+
+  .dark .dd-backbtn {
+    color: #cbd5e1;
+  }
+
+  .dark .dd-backbtn:hover {
+    color: #67e8f9;
+    background: rgba(8, 51, 68, 0.5);
+  }
+
+  .dark .dd-iconbtn {
+    color: #94a3b8;
+  }
+
+  .dark .dd-iconbtn:hover {
+    color: #f8fafc;
+    background: #1e293b;
+  }
+
+  .dark .dd-status-box,
+  .dark .dd-role-card {
+    background: rgba(15, 23, 42, 0.55);
+    border-color: #1e293b;
+  }
+
+  .dark .dd-ongoing,
+  .dark .dd-ongoing-inline {
+    color: #86efac;
+    background: rgba(20, 83, 45, 0.55);
+    border-color: #166534;
+  }
+
+  .dark .dd-status-line {
+    color: #86efac;
+  }
+
+  .dark .dd-tag,
+  .dark .dd-backbtn-bottom {
+    color: #67e8f9;
+    background: rgba(8, 51, 68, 0.5);
+    border-color: #155e75;
+  }
+
+  .dark .dd-video-frame,
+  .dark .dd-shot-btn {
+    border-color: #1e293b;
+  }
+
+  .dark .dd-shot-btn {
+    background: #111c2e;
+  }
+
+  .dark .dd-media-section + .dd-media-section,
+  .dark .dd-detail-footer {
+    border-top-color: #1e293b;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dd-card,
+    .dd-preview-btn,
+    .dd-detail,
+    .dd-lightbox,
+    .dd-shot-btn {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .dd-card:hover,
+    .dd-shot-btn:hover {
+      transform: none;
+    }
+  }
+</style>

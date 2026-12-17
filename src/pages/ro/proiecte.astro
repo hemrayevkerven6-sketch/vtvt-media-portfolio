@@ -1,13 +1,17 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ConveyorProject from '../../components/ConveyorProject.astro';
+import DildenDileProject from '../../components/DildenDileProject.astro';
 import content from '../../content/pages/proiecte.ro.html?raw';
 
-const [beforeConveyor, afterConveyor] = content.split('<!--CONVEYOR_PROJECT-->');
+const [beforeConveyor, rest] = content.split('<!--CONVEYOR_PROJECT-->');
+const [beforeDilden, afterDilden] = rest.split('<!--DILDEN_DILE-->');
 ---
 
-<BaseLayout lang="ro" title="Proiecte · Kerven Hemrayev" description="Proiecte selectate: Automated Conveyor Control with HMI și o aplicație de învățare a limbilor." path="/ro/proiecte/" section="projects">
+<BaseLayout lang="ro" title="Proiecte · Kerven Hemrayev" description="Proiecte selectate: Automated Conveyor Control with HMI și Dilden Dile, o platformă multilingvă de învățare a limbilor." path="/ro/proiecte/" section="projects">
   <Fragment set:html={beforeConveyor} />
   <ConveyorProject lang="ro" />
-  <Fragment set:html={afterConveyor} />
+  <Fragment set:html={beforeDilden} />
+  <DildenDileProject lang="ro" />
+  <Fragment set:html={afterDilden} />
 </BaseLayout>

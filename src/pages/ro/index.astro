@@ -1,18 +1,22 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ConveyorProject from '../../components/ConveyorProject.astro';
+import DildenDileProject from '../../components/DildenDileProject.astro';
 import SocialImpactSection from '../../components/SocialImpactSection.astro';
 import VolunteeringSection from '../../components/VolunteeringSection.astro';
 import content from '../../content/pages/home.ro.html?raw';
 
 const [beforeConveyor, afterConveyor] = content.split('<!--CONVEYOR_PROJECT-->');
-const [beforeSocialImpact, rest] = afterConveyor.split('<!--SOCIAL_IMPACT-->');
+const [beforeDilden, afterDilden] = afterConveyor.split('<!--DILDEN_DILE-->');
+const [beforeSocialImpact, rest] = afterDilden.split('<!--SOCIAL_IMPACT-->');
 const [beforeVolunteering, afterVolunteering] = rest.split('<!--VOLUNTEERING-->');
 ---
 
 <BaseLayout lang="ro" title="Kerven Hemrayev — Viitor inginer în automatică" description="Viitor inginer în automatică și student în anul II la Automatică și Informatică Aplicată, UPG Ploiești, orientat spre PLC, HMI și SCADA." path="/ro/" section="home">
   <Fragment set:html={beforeConveyor} />
   <ConveyorProject lang="ro" />
+  <Fragment set:html={beforeDilden} />
+  <DildenDileProject lang="ro" />
   <Fragment set:html={beforeSocialImpact} />
   <SocialImpactSection lang="ro" />
   <Fragment set:html={beforeVolunteering} />

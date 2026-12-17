@@ -1,0 +1,1337 @@
+---
+import type { Lang } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const COPY = {
+  en: {
+    badge: 'Featured project',
+    title: 'Automated Conveyor Control with HMI',
+    cardDesc:
+      'Batch control for a conveyor: count to 30 products, stop the motor, switch on the BATCH FULL lamp, reset, and start the next batch from the HMI.',
+    date: 'TODO: date to confirm',
+    cardTags: ['CODESYS', 'Ladder Diagram', 'Soft PLC'],
+    cta: 'View project',
+    back: 'Back to projects',
+    close: 'Close',
+    prev: 'Previous image',
+    next: 'Next image',
+    dialogLabel: 'Project details: Automated Conveyor Control with HMI',
+    galleryLabel: 'Automated Conveyor Control image gallery',
+    description:
+      'Batch control for a conveyor: the sensor counts products, the motor stops at 30, the BATCH FULL lamp turns on, and the operator resets and starts the next batch from the HMI.',
+    toolsTitle: 'Tools',
+    tools: ['CODESYS V3.5 SP22 Patch 4', 'Ladder Diagram', 'Soft PLC Control Win V3 x64', 'CODESYS Visualization'],
+    howTitle: 'How it works',
+    how: [
+      'Count to 30 products from the sensor; when the batch is full, stop the motor and turn on the BATCH FULL lamp.',
+      'Press RESET to clear the count and BATCH FULL, then START to run the next batch.',
+      'Seal-in start, stop by breaking the circuit, R_TRIG for one pulse per product, and CTU for the batch count.',
+    ],
+    statusTitle: 'Status',
+    status: 'Full batch cycle tested in CODESYS. Factory I/O scene built; connection to the PLC is the next step.',
+    downloadsTitle: 'Download',
+    pdfLink: 'Download the English PDF',
+    githubLink: 'GitHub repository',
+    imagesTitle: 'Images',
+    images: [
+      {
+        src: '/images/projects/conveyor/ladder-live.jpg',
+        alt: 'Running ladder with live values',
+        caption: 'Running ladder with live values.',
+      },
+      {
+        src: '/images/projects/conveyor/variable-table.jpg',
+        alt: 'Variable table',
+        caption: 'Variable table.',
+      },
+      {
+        src: '/images/projects/conveyor/build-run.jpg',
+        alt: 'Build with 0 errors, 0 warnings and application in RUN',
+        caption: 'Build with 0 errors and 0 warnings, application in RUN.',
+      },
+      {
+        src: '/images/projects/conveyor/hmi-panel.jpg',
+        alt: 'HMI panel main_HMI with START, STOP, RESET buttons, counter, RUNNING and BATCH FULL lamps',
+        caption: 'HMI panel (main_HMI).',
+      },
+    ],
+    factoryImage: {
+      src: '/images/projects/conveyor/factory-io-scene.jpg',
+      alt: 'Factory I/O scene, not connected to the PLC',
+      caption: 'Factory I/O scene, not connected to the PLC.',
+    },
+    problemsTitle: '10 problems found and fixed',
+    th: ['#', 'Problem', 'Cause', 'Fix'],
+    rows: [
+      ['1', 'Lamps lit the wrong way round', 'Inverted contact (/) in the lamp rungs', 'Removed the inversion (Green from Conveyor_Motor, Red from Batch_Full)'],
+      ['2', 'Button was not momentary', 'Toggle instead of Tap', 'Tap with variable'],
+      ['3', 'STOP started the conveyor instead of stopping it', 'Stop_OK without Tap FALSE', 'Tap FALSE on STOP'],
+      ['4', 'START did not work after launch', 'Stop_OK without initial TRUE', 'Stop_OK : BOOL := TRUE'],
+      ['5', 'Motor did not start after a batch', 'Batch_Full was not reset', 'R coil on Batch_Full by Reset_PB'],
+      ['6', 'HMI showed an old version', 'Program not downloaded', 'Login with Download, Start'],
+      ['7', 'HMI waited for a connection', 'Program not running', 'Debug → Start'],
+      ['8', 'No connection to the PLC', 'Soft PLC not running or not found', 'Start PLC, Scan Network, select the device'],
+      ['9', 'Project closed after a crash', 'CODESYS editor crash', 'Restore from RECOVERED, save a copy'],
+      ['10', 'A manually written 30 does not stay in the counter', 'CTU updates the value with its own logic', 'Test through the sensor (Product_Sensor pulses)'],
+    ],
+  },
+  ro: {
+    badge: 'Proiect principal',
+    title: 'Automated Conveyor Control with HMI',
+    cardDesc:
+      'Control pe loturi pentru o bandă transportoare: numără până la 30 de produse, oprește motorul, aprinde lampa BATCH FULL, resetează și pornește lotul următor din HMI.',
+    date: 'TODO: data de confirmat',
+    cardTags: ['CODESYS', 'Ladder Diagram', 'Soft PLC'],
+    cta: 'Vezi proiectul',
+    back: 'Înapoi la proiecte',
+    close: 'Închide',
+    prev: 'Imaginea anterioară',
+    next: 'Imaginea următoare',
+    dialogLabel: 'Detalii proiect: Automated Conveyor Control with HMI',
+    galleryLabel: 'Galerie imagini Automated Conveyor Control',
+    description:
+      'Control pe loturi pentru o bandă transportoare: senzorul numără produsele, motorul se oprește la 30, lampa BATCH FULL se aprinde, iar operatorul resetează și pornește lotul următor din HMI.',
+    toolsTitle: 'Instrumente',
+    tools: ['CODESYS V3.5 SP22 Patch 4', 'Ladder Diagram', 'Soft PLC Control Win V3 x64', 'CODESYS Visualization'],
+    howTitle: 'Cum funcționează',
+    how: [
+      'Numără până la 30 de produse de la senzor; când lotul este complet, oprește motorul și aprinde lampa BATCH FULL.',
+      'Apasă RESET pentru a șterge contorul și BATCH FULL, apoi START pentru a porni lotul următor.',
+      'Pornire cu auto-menținere (seal-in), oprire prin întreruperea circuitului, R_TRIG pentru un puls pe produs și CTU pentru numărarea lotului.',
+    ],
+    statusTitle: 'Stare',
+    status: 'Ciclul complet al lotului a fost testat în CODESYS. Scena Factory I/O este construită; conectarea la PLC este pasul următor.',
+    downloadsTitle: 'Descărcare',
+    pdfLink: 'Descarcă PDF-ul în engleză',
+    githubLink: 'Repository GitHub',
+    imagesTitle: 'Imagini',
+    images: [
+      {
+        src: '/images/projects/conveyor/ladder-live.jpg',
+        alt: 'Ladder în execuție cu valori live',
+        caption: 'Ladder în execuție cu valori live.',
+      },
+      {
+        src: '/images/projects/conveyor/variable-table.jpg',
+        alt: 'Tabelul de variabile',
+        caption: 'Tabelul de variabile.',
+      },
+      {
+        src: '/images/projects/conveyor/build-run.jpg',
+        alt: 'Build cu 0 erori, 0 avertismente și aplicația în RUN',
+        caption: 'Build cu 0 erori și 0 avertismente, aplicația în RUN.',
+      },
+      {
+        src: '/images/projects/conveyor/hmi-panel.jpg',
+        alt: 'Panoul HMI main_HMI cu butoanele START, STOP, RESET, contorul și lămpile RUNNING și BATCH FULL',
+        caption: 'Panoul HMI (main_HMI).',
+      },
+    ],
+    factoryImage: {
+      src: '/images/projects/conveyor/factory-io-scene.jpg',
+      alt: 'Scenă Factory I/O, neconectată la PLC',
+      caption: 'Scenă Factory I/O, neconectată la PLC.',
+    },
+    problemsTitle: '10 probleme găsite și rezolvate',
+    th: ['#', 'Problemă', 'Cauză', 'Soluție'],
+    rows: [
+      ['1', 'Lămpile se aprindeau invers', 'Contact inversat (/) în rândurile lămpilor', 'Eliminat inversiunea (verde din Conveyor_Motor, roșu din Batch_Full)'],
+      ['2', 'Butonul nu era momentan', 'Toggle în loc de Tap', 'Tap cu variabilă'],
+      ['3', 'STOP pornea banda în loc să o oprească', 'Stop_OK fără Tap FALSE', 'Tap FALSE pe STOP'],
+      ['4', 'START nu funcționa după lansare', 'Stop_OK fără valoarea inițială TRUE', 'Stop_OK : BOOL := TRUE'],
+      ['5', 'Motorul nu pornea după un lot', 'Batch_Full nu era resetat', 'Bobină R pe Batch_Full din Reset_PB'],
+      ['6', 'HMI afișa o versiune veche', 'Programul nu era descărcat', 'Login cu Download, Start'],
+      ['7', 'HMI aștepta o conexiune', 'Programul nu rula', 'Debug → Start'],
+      ['8', 'Nicio conexiune la PLC', 'Soft PLC oprit sau negăsit', 'Pornește PLC, Scan Network, selectează dispozitivul'],
+      ['9', 'Proiectul s-a închis după un crash', 'Crash al editorului CODESYS', 'Restaurează din RECOVERED, salvează o copie'],
+      ['10', 'Un 30 scris manual nu rămâne în contor', 'CTU actualizează valoarea după propria logică', 'Testează prin senzor (pulsuri Product_Sensor)'],
+    ],
+  },
+} as const;
+
+const t = COPY[lang];
+const allMedia = [...t.images, t.factoryImage];
+
+const CAL = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>';
+const ARROW = '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+const DL = '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>';
+const EXT = '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
+const X = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+const BACK = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>';
+const LINK = 'inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 transition-colors hover:text-brand-800 dark:text-brand-400 dark:hover:text-brand-300';
+---
+
+<article class="cp-card card min-w-0">
+  <button
+    type="button"
+    class="cp-preview-btn"
+    id="cp-open"
+    aria-haspopup="dialog"
+    aria-label={`${t.cta}: ${t.title}`}
+  >
+    <span class="cp-cover">
+      <img
+        src={t.factoryImage.src}
+        alt={t.factoryImage.alt}
+        width="950"
+        height="587"
+        loading="lazy"
+        decoding="async"
+      />
+      <span class="cp-badge">{t.badge}</span>
+    </span>
+    <span class="cp-body">
+      <span class="cp-meta"><Fragment set:html={CAL} />{t.date}</span>
+      <span class="cp-title">{t.title}</span>
+      <span class="cp-desc">{t.cardDesc}</span>
+      <span class="cp-tags">
+        {t.cardTags.map((tag) => <span class="cp-tag">{tag}</span>)}
+      </span>
+      <span class="cp-cta">{t.cta} <Fragment set:html={ARROW} /></span>
+    </span>
+  </button>
+</article>
+
+<dialog id="cp-dialog" class="cp-dialog" aria-labelledby="cp-dialog-title">
+  <div class="cp-shell" id="cp-shell">
+    <div class="cp-detail" id="cp-detail">
+      <div class="cp-detail-bar">
+        <button type="button" class="cp-backbtn" id="cp-close-detail">
+          <Fragment set:html={BACK} />
+          <span>{t.back}</span>
+        </button>
+        <button type="button" class="cp-iconbtn" id="cp-close-x" aria-label={t.close}>
+          <Fragment set:html={X} />
+        </button>
+      </div>
+
+      <div class="cp-detail-scroll" id="cp-detail-scroll">
+        <span class="cp-badge cp-badge-inline">{t.badge}</span>
+        <h2 id="cp-dialog-title" class="cp-detail-title">{t.title}</h2>
+        <p class="cp-detail-meta"><Fragment set:html={CAL} />{t.date}</p>
+        <p class="cp-detail-desc">{t.description}</p>
+
+        <ul class="cp-tool-chips">
+          {t.tools.map((tool) => <li>{tool}</li>)}
+        </ul>
+
+        <div class="cp-block">
+          <h3>{t.howTitle}</h3>
+          <ul class="cp-how-list">
+            {t.how.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+
+        <div class="cp-info-grid">
+          <div class="cp-info-box">
+            <h3>{t.statusTitle}</h3>
+            <p>{t.status}</p>
+          </div>
+          <div class="cp-info-box">
+            <h3>{t.downloadsTitle}</h3>
+            <div class="cp-links">
+              <a href="/downloads/Automated_Conveyor_Portfolio_EN.pdf" download class={LINK}>
+                <Fragment set:html={DL} />{t.pdfLink}
+              </a>
+              <a
+                href="https://github.com/hemrayevkerven6-sketch/conveyor-batch-control-plc-hmi"
+                target="_blank"
+                rel="noopener"
+                class={LINK}
+              >
+                <Fragment set:html={EXT} />{t.githubLink}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="cp-block">
+          <h3>{t.imagesTitle}</h3>
+          <div class="cp-media-grid">
+            {
+              t.images.map((image, index) => (
+                <button
+                  type="button"
+                  class="cp-media-btn"
+                  data-cp-media-index={index}
+                  aria-label={`${t.imagesTitle}: ${image.caption}`}
+                >
+                  <span class="cp-media-thumb">
+                    <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+                  </span>
+                  <span class="cp-media-cap">{image.caption}</span>
+                </button>
+              ))
+            }
+          </div>
+          <button
+            type="button"
+            class="cp-media-btn cp-media-wide"
+            data-cp-media-index="4"
+            aria-label={`${t.imagesTitle}: ${t.factoryImage.caption}`}
+          >
+            <span class="cp-media-thumb cp-media-thumb-wide">
+              <img src={t.factoryImage.src} alt={t.factoryImage.alt} loading="lazy" decoding="async" />
+            </span>
+            <span class="cp-media-cap">{t.factoryImage.caption}</span>
+          </button>
+        </div>
+
+        <div class="cp-block">
+          <h3>{t.problemsTitle}</h3>
+          <div class="cp-table-scroll">
+            <table class="cp-table">
+              <thead>
+                <tr>
+                  {t.th.map((heading) => <th scope="col">{heading}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  t.rows.map((row) => (
+                    <tr>
+                      {row.map((cell) => <td>{cell}</td>)}
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="cp-detail-footer">
+          <button type="button" class="cp-backbtn cp-backbtn-bottom" id="cp-back-bottom">
+            <Fragment set:html={BACK} />
+            <span>{t.back}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="cp-lightbox"
+      class="cp-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label={t.galleryLabel}
+      hidden
+    >
+      <button type="button" class="cp-lb-close" id="cp-lb-close" aria-label={t.close}>
+        <Fragment set:html={X} />
+      </button>
+      <div class="cp-lb-counter" id="cp-lb-counter" aria-live="polite"></div>
+      <button type="button" class="cp-lb-nav cp-lb-prev" id="cp-lb-prev" aria-label={t.prev}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <figure class="cp-lb-figure">
+        <img id="cp-lb-img" alt="" decoding="async" />
+        <figcaption id="cp-lb-caption"></figcaption>
+      </figure>
+      <button type="button" class="cp-lb-nav cp-lb-next" id="cp-lb-next" aria-label={t.next}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const cpRoot = document.getElementById('cp-open');
+  if (cpRoot) {
+    const dialog = document.getElementById('cp-dialog') as HTMLDialogElement | null;
+    const shell = document.getElementById('cp-shell');
+    const scroll = document.getElementById('cp-detail-scroll');
+    const openBtn = document.getElementById('cp-open');
+    const closeDetailBtn = document.getElementById('cp-close-detail');
+    const closeXBtn = document.getElementById('cp-close-x');
+    const lightbox = document.getElementById('cp-lightbox');
+    const lbClose = document.getElementById('cp-lb-close');
+    const lbPrev = document.getElementById('cp-lb-prev');
+    const lbNext = document.getElementById('cp-lb-next');
+    const lbImg = document.getElementById('cp-lb-img') as HTMLImageElement | null;
+    const lbCaption = document.getElementById('cp-lb-caption');
+    const lbCounter = document.getElementById('cp-lb-counter');
+
+    if (
+      dialog &&
+      shell &&
+      scroll &&
+      openBtn &&
+      closeDetailBtn &&
+      closeXBtn &&
+      lightbox &&
+      lbClose &&
+      lbPrev &&
+      lbNext &&
+      lbImg &&
+      lbCaption &&
+      lbCounter
+    ) {
+      const mediaButtons = Array.from(dialog.querySelectorAll<HTMLButtonElement>('[data-cp-media-index]'));
+      const media = mediaButtons.map((button) => {
+        const img = button.querySelector('img');
+        const cap = button.querySelector('.cp-media-cap');
+        return {
+          src: img?.getAttribute('src') || '',
+          alt: img?.getAttribute('alt') || '',
+          caption: cap?.textContent?.trim() || '',
+        };
+      });
+
+      let currentIndex = 0;
+      let mediaTrigger: HTMLElement | null = null;
+      let touchX: number | null = null;
+      let touchY: number | null = null;
+
+      const openDetail = () => {
+        if (!dialog.open) dialog.showModal();
+        document.documentElement.classList.add('cp-locked');
+        closeXBtn.focus();
+      };
+
+      const closeDetail = () => {
+        closeLightbox();
+        if (dialog.open) dialog.close();
+      };
+
+      const preloadNeighbours = () => {
+        if (media.length < 2) return;
+        [1, -1].forEach((step) => {
+          const item = media[(currentIndex + step + media.length) % media.length];
+          if (item?.src) {
+            const img = new Image();
+            img.src = item.src;
+          }
+        });
+      };
+
+      const updateLightbox = () => {
+        const item = media[currentIndex];
+        if (!item) return;
+        lbImg.src = item.src;
+        lbImg.alt = item.alt;
+        lbCaption.textContent = item.caption;
+        lbCounter.textContent = `${currentIndex + 1} / ${media.length}`;
+        const multiple = media.length > 1;
+        lbPrev.hidden = !multiple;
+        lbNext.hidden = !multiple;
+        preloadNeighbours();
+      };
+
+      const openLightbox = (index: number, trigger: HTMLElement) => {
+        currentIndex = Math.min(Math.max(index, 0), media.length - 1);
+        mediaTrigger = trigger;
+        updateLightbox();
+        lightbox.hidden = false;
+        lbClose.focus();
+      };
+
+      const closeLightbox = () => {
+        if (lightbox.hidden) return;
+        lightbox.hidden = true;
+        lbImg.removeAttribute('src');
+        if (mediaTrigger) {
+          mediaTrigger.focus();
+          mediaTrigger = null;
+        }
+      };
+
+      const stepMedia = (delta: number) => {
+        if (lightbox.hidden || media.length < 2) return;
+        currentIndex = (currentIndex + delta + media.length) % media.length;
+        updateLightbox();
+      };
+
+      openBtn.addEventListener('click', openDetail);
+      closeDetailBtn.addEventListener('click', closeDetail);
+      closeXBtn.addEventListener('click', closeDetail);
+      scroll.querySelector('#cp-back-bottom')?.addEventListener('click', closeDetail);
+
+      mediaButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          openLightbox(Number(button.dataset.cpMediaIndex), button);
+        });
+      });
+
+      lbClose.addEventListener('click', closeLightbox);
+      lbPrev.addEventListener('click', () => stepMedia(-1));
+      lbNext.addEventListener('click', () => stepMedia(1));
+
+      shell.addEventListener('click', (event) => {
+        if (event.target === shell && lightbox.hidden) closeDetail();
+      });
+
+      lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+
+      dialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        if (!lightbox.hidden) closeLightbox();
+        else closeDetail();
+      });
+
+      dialog.addEventListener('close', () => {
+        document.documentElement.classList.remove('cp-locked');
+        lightbox.hidden = true;
+        openBtn.focus();
+      });
+
+      document.addEventListener(
+        'keydown',
+        (event) => {
+          if (!dialog.open) return;
+          if (!lightbox.hidden) {
+            if (event.key === 'ArrowRight') {
+              event.preventDefault();
+              stepMedia(1);
+            } else if (event.key === 'ArrowLeft') {
+              event.preventDefault();
+              stepMedia(-1);
+            } else if (event.key === 'Escape') {
+              event.preventDefault();
+              event.stopPropagation();
+              closeLightbox();
+            }
+          }
+        },
+        true,
+      );
+
+      lightbox.addEventListener(
+        'touchstart',
+        (event) => {
+          if (event.touches.length !== 1) return;
+          touchX = event.touches[0].clientX;
+          touchY = event.touches[0].clientY;
+        },
+        { passive: true },
+      );
+
+      lightbox.addEventListener(
+        'touchend',
+        (event) => {
+          if (touchX === null || touchY === null || event.changedTouches.length === 0) return;
+          const dx = event.changedTouches[0].clientX - touchX;
+          const dy = event.changedTouches[0].clientY - touchY;
+          touchX = null;
+          touchY = null;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+            stepMedia(dx < 0 ? 1 : -1);
+          }
+        },
+        { passive: true },
+      );
+    }
+  }
+</script>
+
+<style is:global>
+  html.cp-locked {
+    overflow: hidden;
+  }
+
+  .cp-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .cp-preview-btn {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .cp-card {
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .cp-card:hover {
+    transform: translateY(-4px);
+    border-color: #67e8f9;
+    box-shadow: 0 18px 45px -22px rgba(8, 145, 178, 0.45);
+  }
+
+  .cp-preview-btn:focus-visible {
+    outline: 2px solid #0891b2;
+    outline-offset: 3px;
+  }
+
+  .cp-cover {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #e2e8f0;
+  }
+
+  .cp-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .cp-card:hover .cp-cover img {
+    transform: scale(1.04);
+  }
+
+  .cp-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #0e7490;
+    background: rgba(255, 255, 255, 0.93);
+    border: 1px solid #a5f3fc;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+
+  .cp-cover .cp-badge {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+  }
+
+  .cp-badge-inline {
+    position: static;
+    background: #ecfeff;
+  }
+
+  .cp-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.25rem 1.35rem 1.4rem;
+  }
+
+  .cp-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: #64748b;
+  }
+
+  .cp-title {
+    margin-top: 0.55rem;
+    font-family: var(--font-display, 'Space Grotesk', ui-sans-serif, system-ui, sans-serif);
+    font-size: clamp(1.55rem, 1.9vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+  }
+
+  .cp-desc {
+    margin-top: 0.55rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: #475569;
+  }
+
+  .cp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+  }
+
+  .cp-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #0e7490;
+    background: #ecfeff;
+    border: 1px solid #a5f3fc;
+    border-radius: 999px;
+  }
+
+  .cp-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #0e7490;
+  }
+
+  /* Detail dialog */
+  .cp-dialog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    color: inherit;
+    background: transparent;
+    border: 0;
+  }
+
+  .cp-dialog::backdrop {
+    background: rgba(2, 6, 23, 0.68);
+    backdrop-filter: blur(6px);
+  }
+
+  .cp-shell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: clamp(0px, 2vw, 1.5rem);
+    box-sizing: border-box;
+  }
+
+  .cp-detail {
+    display: flex;
+    flex-direction: column;
+    width: min(960px, 100%);
+    max-height: calc(100dvh - 3rem);
+    overflow: hidden;
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1.5rem;
+    box-shadow: 0 30px 80px -20px rgba(2, 6, 23, 0.55);
+    animation: cpPop 0.22s ease both;
+  }
+
+  .cp-detail-bar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 1.15rem;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .cp-backbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.6rem;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+    background: transparent;
+    border: 0;
+    border-radius: 0.6rem;
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .cp-backbtn:hover {
+    color: #0e7490;
+    background: #ecfeff;
+  }
+
+  .cp-iconbtn {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    color: #64748b;
+    background: transparent;
+    border: 0;
+    border-radius: 0.65rem;
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .cp-iconbtn:hover {
+    color: #0f172a;
+    background: #e2e8f0;
+  }
+
+  .cp-backbtn:focus-visible,
+  .cp-iconbtn:focus-visible,
+  .cp-media-btn:focus-visible,
+  .cp-lb-nav:focus-visible,
+  .cp-lb-close:focus-visible {
+    outline: 2px solid #0891b2;
+    outline-offset: 2px;
+  }
+
+  .cp-detail-scroll {
+    overflow-y: auto;
+    padding: 1.75rem 1.9rem 2rem;
+    overscroll-behavior: contain;
+  }
+
+  .cp-detail-title {
+    margin: 0.8rem 0 0;
+    font-family: var(--font-display, 'Space Grotesk', ui-sans-serif, system-ui, sans-serif);
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+  }
+
+  .cp-detail-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0.65rem 0 0;
+    font-size: 0.8rem;
+    color: #64748b;
+  }
+
+  .cp-detail-desc {
+    margin: 0.9rem 0 0;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: #475569;
+  }
+
+  .cp-tool-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cp-tool-chips li {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #0e7490;
+    background: #ecfeff;
+    border: 1px solid #a5f3fc;
+    border-radius: 999px;
+  }
+
+  .cp-block {
+    margin-top: 1.5rem;
+  }
+
+  .cp-block h3,
+  .cp-info-box h3 {
+    margin: 0 0 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.12em;
+    color: #64748b;
+    text-transform: uppercase;
+  }
+
+  .cp-how-list {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0;
+    padding-left: 1.15rem;
+    list-style: disc;
+  }
+
+  .cp-how-list li {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: #475569;
+  }
+
+  .cp-how-list li::marker {
+    color: #0891b2;
+  }
+
+  .cp-info-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+    margin-top: 1.5rem;
+  }
+
+  .cp-info-box {
+    padding: 1rem 1.15rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+  }
+
+  .cp-info-box p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: #475569;
+  }
+
+  .cp-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1rem;
+  }
+
+  .cp-links a {
+    font-size: 0.84rem;
+  }
+
+  .cp-media-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .cp-media-btn {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    cursor: zoom-in;
+    transition:
+      transform 0.22s ease,
+      border-color 0.22s ease,
+      box-shadow 0.22s ease;
+  }
+
+  .cp-media-btn:hover {
+    transform: translateY(-2px);
+    border-color: #67e8f9;
+    box-shadow: 0 12px 28px -18px rgba(8, 145, 178, 0.5);
+  }
+
+  .cp-media-thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #f1f5f9;
+  }
+
+  .cp-media-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 0.35rem;
+    transition: transform 0.35s ease;
+  }
+
+  .cp-media-btn:hover .cp-media-thumb img {
+    transform: scale(1.025);
+  }
+
+  .cp-media-cap {
+    display: block;
+    padding: 0.7rem 0.8rem 0.8rem;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: #475569;
+  }
+
+  .cp-media-wide {
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .cp-media-thumb-wide {
+    aspect-ratio: 16 / 9;
+  }
+
+  .cp-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .cp-table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+  }
+
+  .cp-table th {
+    padding: 0.6rem 0.75rem;
+    font-weight: 600;
+    color: #0f172a;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .cp-table td {
+    padding: 0.65rem 0.75rem;
+    line-height: 1.5;
+    color: #475569;
+    vertical-align: top;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .cp-detail-footer {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 1.75rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .cp-backbtn-bottom {
+    color: #0e7490;
+    background: #ecfeff;
+    border: 1px solid #a5f3fc;
+  }
+
+  /* Lightbox */
+  .cp-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4.25rem 4.5rem 4rem;
+    background: rgba(2, 6, 23, 0.97);
+    animation: cpFade 0.18s ease both;
+    box-sizing: border-box;
+  }
+
+  .cp-lightbox[hidden] {
+    display: none;
+  }
+
+  .cp-lb-figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    max-width: min(1100px, 100%);
+    max-height: 100%;
+    margin: 0;
+  }
+
+  .cp-lb-figure img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 11rem);
+    object-fit: contain;
+    background: #0f172a;
+    border-radius: 0.75rem;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  }
+
+  .cp-lb-figure figcaption {
+    max-width: 720px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #e2e8f0;
+    text-align: center;
+  }
+
+  .cp-lb-counter {
+    position: absolute;
+    top: 1.15rem;
+    left: 50%;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #f1f5f9;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    transform: translateX(-50%);
+    backdrop-filter: blur(6px);
+  }
+
+  .cp-lb-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0;
+    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .cp-lb-nav {
+    position: absolute;
+    top: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    padding: 0;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    cursor: pointer;
+    transform: translateY(-50%);
+    backdrop-filter: blur(6px);
+  }
+
+  .cp-lb-nav:hover,
+  .cp-lb-close:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  .cp-lb-nav[hidden] {
+    display: none;
+  }
+
+  .cp-lb-prev {
+    left: 1.1rem;
+  }
+
+  .cp-lb-next {
+    right: 1.1rem;
+  }
+
+  @keyframes cpFade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes cpPop {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @media (min-width: 640px) {
+    .cp-media-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 720px) {
+    .cp-info-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 639px) {
+    .cp-shell {
+      padding: 0;
+    }
+
+    .cp-detail {
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      border: 0;
+      border-radius: 0;
+    }
+
+    .cp-detail-bar {
+      padding: 0.7rem 0.85rem;
+    }
+
+    .cp-detail-scroll {
+      padding: 1.25rem 1.1rem 2rem;
+    }
+
+    .cp-lightbox {
+      padding: 3.75rem 0.75rem 4.25rem;
+    }
+
+    .cp-lb-nav {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+
+    .cp-lb-prev {
+      left: 0.5rem;
+    }
+
+    .cp-lb-next {
+      right: 0.5rem;
+    }
+
+    .cp-lb-figure img {
+      max-height: calc(100dvh - 12rem);
+    }
+  }
+
+  .dark .cp-card,
+  .dark .cp-detail,
+  .dark .cp-media-btn {
+    background: #0f172a;
+    border-color: #1e293b;
+  }
+
+  .dark .cp-card:hover,
+  .dark .cp-media-btn:hover {
+    border-color: #155e75;
+  }
+
+  .dark .cp-cover,
+  .dark .cp-media-thumb {
+    background: #1e293b;
+  }
+
+  .dark .cp-badge,
+  .dark .cp-badge-inline {
+    color: #67e8f9;
+    background: rgba(15, 23, 42, 0.9);
+    border-color: #155e75;
+  }
+
+  .dark .cp-title,
+  .dark .cp-detail-title,
+  .dark .cp-table th {
+    color: #f8fafc;
+  }
+
+  .dark .cp-desc,
+  .dark .cp-detail-desc,
+  .dark .cp-how-list li,
+  .dark .cp-info-box p,
+  .dark .cp-media-cap,
+  .dark .cp-table td {
+    color: #cbd5e1;
+  }
+
+  .dark .cp-meta,
+  .dark .cp-detail-meta,
+  .dark .cp-block h3,
+  .dark .cp-info-box h3 {
+    color: #94a3b8;
+  }
+
+  .dark .cp-cta,
+  .dark .cp-backbtn-bottom {
+    color: #22d3ee;
+  }
+
+  .dark .cp-detail-bar {
+    background: #0b1220;
+    border-bottom-color: #1e293b;
+  }
+
+  .dark .cp-backbtn {
+    color: #cbd5e1;
+  }
+
+  .dark .cp-backbtn:hover {
+    color: #67e8f9;
+    background: rgba(8, 51, 68, 0.5);
+  }
+
+  .dark .cp-iconbtn {
+    color: #94a3b8;
+  }
+
+  .dark .cp-iconbtn:hover {
+    color: #f8fafc;
+    background: #1e293b;
+  }
+
+  .dark .cp-info-box {
+    background: rgba(15, 23, 42, 0.55);
+    border-color: #1e293b;
+  }
+
+  .dark .cp-tool-chips li,
+  .dark .cp-tag,
+  .dark .cp-backbtn-bottom {
+    color: #67e8f9;
+    background: rgba(8, 51, 68, 0.5);
+    border-color: #155e75;
+  }
+
+  .dark .cp-table th,
+  .dark .cp-table td {
+    border-bottom-color: #1e293b;
+  }
+
+  .dark .cp-detail-footer {
+    border-top-color: #1e293b;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cp-card,
+    .cp-preview-btn,
+    .cp-cover img,
+    .cp-detail,
+    .cp-lightbox,
+    .cp-media-btn,
+    .cp-media-thumb img {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .cp-card:hover,
+    .cp-card:hover .cp-cover img,
+    .cp-media-btn:hover,
+    .cp-media-btn:hover .cp-media-thumb img {
+      transform: none;
+    }
+  }
+</style>

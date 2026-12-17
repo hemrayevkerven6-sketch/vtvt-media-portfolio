@@ -1,14 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ConveyorProject from '../components/ConveyorProject.astro';
 import SocialImpactSection from '../components/SocialImpactSection.astro';
 import VolunteeringSection from '../components/VolunteeringSection.astro';
 import content from '../content/pages/home.en.html?raw';
 
-const [beforeSocialImpact, rest] = content.split('<!--SOCIAL_IMPACT-->');
+const [beforeConveyor, afterConveyor] = content.split('<!--CONVEYOR_PROJECT-->');
+const [beforeSocialImpact, rest] = afterConveyor.split('<!--SOCIAL_IMPACT-->');
 const [beforeVolunteering, afterVolunteering] = rest.split('<!--VOLUNTEERING-->');
 ---
 
-<BaseLayout lang="en" title="Kerven Hemrayev — Automation engineering student" description="Automation engineering student at UPG Ploiești focused on PLC, HMI and SCADA." path="/" section="home">
+<BaseLayout lang="en" title="Kerven Hemrayev — Aspiring Automation Engineer" description="Aspiring Automation Engineer and second-year Automation and Applied Informatics Engineering student at UPG Ploiești, focused on PLC, HMI and SCADA." path="/" section="home">
+  <Fragment set:html={beforeConveyor} />
+  <ConveyorProject lang="en" />
   <Fragment set:html={beforeSocialImpact} />
   <SocialImpactSection lang="en" />
   <Fragment set:html={beforeVolunteering} />

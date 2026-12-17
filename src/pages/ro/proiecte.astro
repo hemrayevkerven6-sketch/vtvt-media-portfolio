@@ -1,8 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ConveyorProject from '../../components/ConveyorProject.astro';
 import content from '../../content/pages/proiecte.ro.html?raw';
+
+const [beforeConveyor, afterConveyor] = content.split('<!--CONVEYOR_PROJECT-->');
 ---
 
 <BaseLayout lang="ro" title="Proiecte · Kerven Hemrayev" description="Proiecte selectate: Automated Conveyor Control with HMI și o aplicație de învățare a limbilor." path="/ro/proiecte/" section="projects">
-  <Fragment set:html={content} />
+  <Fragment set:html={beforeConveyor} />
+  <ConveyorProject lang="ro" />
+  <Fragment set:html={afterConveyor} />
 </BaseLayout>
